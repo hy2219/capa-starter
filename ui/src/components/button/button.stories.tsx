@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/react-vite';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { Button } from './button';
 
@@ -47,4 +47,8 @@ export const Sizes: Story = {
       </Button>
     </div>
   ),
+};
+
+export const Loading: Story = {
+  args: { isLoading: true, children: 'Saving' },
 };

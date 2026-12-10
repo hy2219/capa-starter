@@ -42,8 +42,12 @@
 | 도구 | 버전 | 고정하는 곳 | 용도 |
 | --- | --- | --- | --- |
 | `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge` | 1.5.0 / 0.7.1 / 2.1.1 / 3.7.3 | `ui/package.json`, `yarn.lock` | `asChild`, 변형(`cva`), 클래스 병합(`cn`) |
+| `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-label`, `@radix-ui/react-switch`, `@radix-ui/react-icons`, `lucide-react` | 1.3.1 / 2.2.1 / 2.1.17 / 1.4.1 / 1.3.2 / 1.87.0 | `ui/package.json`, `yarn.lock` | Dialog·Drawer, Dropdown, Label, Switch, 아이콘 |
+| `react-hook-form`, `@hookform/resolvers`, `zod` | 7.92.0 / 7.0.10 / 4.6.7 | `ui/package.json`, `yarn.lock` | Form과 스키마 검증 |
+| `zustand`, `nanoid`, `tailwindcss-animate` | 5.1.0 / 6.0.2 / 1.0.7 | `ui/package.json`, `yarn.lock` | 알림 저장소, 알림 id, 열고 닫는 애니메이션 |
+| `next` | 16.5.1 | `ui/package.json`(peer·dev) | Link와 Storybook(`@storybook/nextjs-vite`) |
 | `tailwindcss`, `@tailwindcss/postcss`, `postcss` | 4.3.5 / 4.3.5 / 8.5.34 | `ui/package.json`, `yarn.lock` | 토큰 프리셋(`tailwind-preset.cjs`)과 Storybook 스타일 |
-| `storybook`, `@storybook/react-vite`, `@storybook/addon-docs`, `@storybook/addon-a11y` | 11.0.2 | `ui/package.json`, `yarn.lock` | 부품 카탈로그(`just storybook`, `just build-storybook`) |
+| `storybook`, `@storybook/nextjs-vite`, `@storybook/addon-docs`, `@storybook/addon-a11y` | 11.0.2 | `ui/package.json`, `yarn.lock` | 부품 카탈로그(`just storybook`, `just build-storybook`) |
 | `react`, `react-dom` | 19.3.1 | `ui/package.json`(peer·dev), `yarn.lock` | 앱과 같은 React |
 | `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom` | 5.1.2 / 6.3.1 / 31.0.1 / 16.3.3 / 8.0.0 | `ui/package.json`, `yarn.lock` | 부품 동작 테스트(`just test-ui`) |
 | `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-storybook` | 10.16.0 / 10.0.1 / 8.75.0 / 7.1.1 / 11.0.2 | `ui/package.json`, `yarn.lock` | flat config(`ui/eslint.config.mjs`), 앱 별칭(`@/`) 가져오기 금지 |

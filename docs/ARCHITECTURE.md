@@ -78,6 +78,6 @@ flowchart LR
 
 복사하지 않을 것: 브라우저용 `NEXT_PUBLIC_API_URL`, API 포트 전달 안내, `@mswjs/data` 메모리 DB, 인증·역할(`auth.tsx`, `authorization.ts`, `auth.setup.ts`, `storageState`), 토론·댓글 예제, 첫 화면이 쓰지 않는 `ui/` 부품(필요한 요청이 스토리와 함께 추가), Playwright HTML 리포트·트레이스·로그 아티팩트 업로드. 전달하는 포트는 화면 `3000`(Private) 하나뿐이며 로컬 포트 `3101`·`3102`는 미전달 루프백으로 유지하고 시험용 서버 주소나 자격 증명은 브라우저·문서·로그에 남기지 않는다(Q-004).
 
-공용 UI 패키지는 고정본 v0.0.2의 `ui/` 관행을 따르되, 의존성은 현재 안정 버전입니다: Tailwind 4는 `@config`로 고정본과 같은 프리셋(`tailwind-preset.cjs`)을 읽고, `ui/`는 Next.js에 묶이지 않는 패키지라 Storybook 프레임워크는 `@storybook/react-vite`입니다. `Button`은 로딩 표시(`Spinner`)를 쓰는 부품이 생길 때 그 부품과 함께 `isLoading`을 더하며, `asChild`일 때는 자식 요소 하나를 그대로 렌더합니다.
+공용 UI 패키지는 고정본 v0.0.2의 `ui/` 부품(Button, Form·FormDrawer, Input, Textarea, Select, Switch, Dialog, Drawer, Table, Dropdown, Notifications, Spinner, Link)을 현재 안정 의존성으로 옮긴 것이고, 고정본에 없는 Card와 Badge를 더했습니다: Tailwind 4는 `@config`로 고정본과 같은 프리셋(`tailwind-preset.cjs`)을 읽고, Storybook 프레임워크는 `@storybook/nextjs-vite`, 폼 스키마는 앱과 같은 zod 4입니다. `Button`은 `asChild`일 때 자식 요소 하나를 그대로 렌더합니다. 화면에 필요한 부품이 없으면 그 부품을 스토리와 함께 `ui/`에 먼저 만든 뒤 앱에서 가져다 씁니다.
 
 [기능 지도](FEATURE_MAP.md) | [버전](VERSIONS.md) | [질문과 답](OPEN_QUESTIONS.md)

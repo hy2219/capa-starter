@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '../../utils/cn';
+import { Spinner } from '../spinner';
 
 const buttonVariants = cva(
   'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium tracking-tight transition-[background-color,border-color,color,box-shadow,transform] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/15 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
@@ -37,6 +38,7 @@ const buttonVariants = cva(
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    isLoading?: boolean;
     icon?: React.ReactNode;
   };
 
@@ -48,6 +50,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       size,
       asChild = false,
       children,
+      isLoading,
       icon,
       ...props
     },
@@ -64,7 +67,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           children
         ) : (
           <>
-            {icon && <span className="mr-2">{icon}</span>}
+            {isLoading && <Spinner size="sm" className="text-current" />}
+            {!isLoading && icon && <span className="mr-2">{icon}</span>}
             <span className="mx-2">{children}</span>
           </>
         )}

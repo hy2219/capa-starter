@@ -1,7 +1,7 @@
 # 구성과 실행 흐름
 
 **`app/`은 비공개 확인 화면(`/`) 하나를 제공하는 Next.js App Router 앱이며, 서버가 루프백 시험용 서버(`127.0.0.1:3101`)에서 가짜 응답 한 건을 읽어 표시합니다.**
-데이터 저장소(`@mswjs/data`), 사용자 로그인·역할, 공용 UI 카탈로그(Storybook)는 포함하지 않습니다.
+화면 부품은 공용 UI 패키지 `ui/`(`@repo/ui`, Tailwind 토큰·Storybook)에서 가져다 씁니다. 데이터 저장소(`@mswjs/data`)와 사용자 로그인·역할은 포함하지 않습니다.
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,8 @@ flowchart LR
 
 | 위치 | 담는 것 |
 | --- | --- |
-| `app/src/app/` | 루트 레이아웃(`layout.tsx`), 동적 서버 페이지(`page.tsx`), 표시 컴포넌트(`_components/connection-screen.tsx`), 화면 통합 테스트(`__tests__/connection.test.tsx`) |
+| `ui/` | 공용 UI 패키지 `@repo/ui`: 디자인 토큰(`tailwind-preset.cjs`, `src/foundations/tokens.stories.tsx`), 부품(`src/components/<name>/`: 컴포넌트·스토리·`index.ts`, 동작 테스트는 `__tests__/`), Storybook(`.storybook/`, 포트 `6006`) |
+| `app/src/app/` | 루트 레이아웃(`layout.tsx`, `@/styles/globals.css`로 Tailwind와 `ui/` 토큰 적용), 동적 서버 페이지(`page.tsx`), 표시 컴포넌트(`_components/connection-screen.tsx`), 화면 통합 테스트(`__tests__/connection.test.tsx`) |
 | `app/src/features/connection/api/` | 서버 전용 `GET /connection` 요청과 Zod 응답 검증(`get-connection.ts`) |
 | `app/src/lib/` | 기본 거부 경로·메서드 순수 규칙(`screen-access.ts`)과 단위 테스트(`__tests__/screen-access.test.ts`) |
 | `app/src/proxy.ts` | Next.js 요청 프록시와 단위 테스트(`app/src/__tests__/proxy.test.ts`) |
@@ -32,7 +33,7 @@ flowchart LR
 | `app/e2e/tests/`, `app/playwright.config.ts` | Playwright Chromium 단일 여정(`smoke.spec.ts`, `SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`)과 로컬 미전달 루프백 테스트 포트(`127.0.0.1:3102`) `webServer` 설정 |
 | `app/mock-server.ts` | 같은 MSW 핸들러를 `127.0.0.1:3101` 실제 HTTP 서버로 실행(허용 외 경로·메서드 `403`) |
 | `scripts/` | 실행 화면 실제 HTTP 가드(`screen-acceptance.test.mjs`, `just test` 포함), 변이 검사(`mutation.mjs`), 기반 테스트 |
-| `.devcontainer/devcontainer.json` | Codespaces 포트 `3000`(Private) 전달과 포트 `3101` 자동 전달 차단(`onAutoForward: "ignore"`) |
+| `.devcontainer/devcontainer.json` | Codespaces 포트 `3000`(Private)·`6006`(Storybook, Private) 전달과 포트 `3101` 자동 전달 차단(`onAutoForward: "ignore"`) |
 | `.harness/` | 하네스 설정, 코드 규칙, 참고 저장소 고정본 |
 
 ## 요청 하나가 지나는 길
@@ -62,6 +63,8 @@ flowchart LR
 
 | 관심사 | 파일 |
 | --- | --- |
+| 공용 UI 부품 (cva 변형, `asChild`, 스토리, 동작 테스트) | `ui/src/components/button/button.tsx`, `ui/src/components/button/button.stories.tsx`, `ui/src/components/button/__tests__/button.test.tsx` |
+| 디자인 토큰과 앱의 Tailwind 설정 | `ui/tailwind-preset.cjs`, `ui/src/foundations/tokens.stories.tsx`, `app/tailwind.config.cjs`, `app/src/styles/globals.css` |
 | 라우트 폴더 (동적 서버 페이지, 표시 화면, 화면 통합 테스트) | `app/src/app/page.tsx`, `app/src/app/_components/connection-screen.tsx`, `app/src/app/__tests__/connection.test.tsx` |
 | 루트 레이아웃 | `app/src/app/layout.tsx` |
 | 기본 거부 프록시와 접근 규칙 | `app/src/proxy.ts`, `app/src/lib/screen-access.ts`, `app/src/lib/__tests__/screen-access.test.ts`, `app/src/__tests__/proxy.test.ts` |
@@ -71,12 +74,14 @@ flowchart LR
 | 루프백 시험용 HTTP 서버 | `app/mock-server.ts` |
 | 실행 화면 실제 HTTP 가드 (`just test`) | `scripts/screen-acceptance.test.mjs` |
 | 브라우저 자동 확인 (`just accept`, Playwright Chromium 단일 여정) | `app/playwright.config.ts`, `app/e2e/tests/smoke.spec.ts` |
-| 변이 테스트와 실행 명령·Codespaces 설정 | `scripts/mutation.mjs`, `app/stryker.config.json`, `justfile`, `.devcontainer/devcontainer.json` |
+| 변이 테스트와 실행 명령·Codespaces 설정 | `scripts/mutation.mjs`, `app/stryker.config.json`, `ui/stryker.config.json`, `justfile`, `.devcontainer/devcontainer.json` |
 
 ## 참고 프로젝트 관행과 복사하지 않을 것
 
-고정본: `.harness/reference/.harness-ref`의 `hy2219/demo-reference@v0.0.1`. 관행 ID와 구조는 고정본의 `harness.manifest.yml` 및 `docs/ARCHITECTURE.md`를 따르며, 참고 프로젝트의 업무 용어는 가져오지 않는다.
+고정본: `.harness/reference/.harness-ref`의 `hy2219/demo-reference@v0.0.2`. 관행 ID와 구조는 고정본의 `harness.manifest.yml` 및 `docs/ARCHITECTURE.md`를 따르며, 참고 프로젝트의 업무 용어는 가져오지 않는다.
 
-복사하지 않을 것: 브라우저용 `NEXT_PUBLIC_API_URL`, API 포트 전달 안내, `@mswjs/data` 메모리 DB, 인증·역할(`auth.tsx`, `authorization.ts`, `auth.setup.ts`, `storageState`), 토론·댓글 예제, 공용 UI 카탈로그(Storybook), Playwright HTML 리포트·트레이스·로그 아티팩트 업로드. 전달하는 포트는 화면 `3000`(Private) 하나뿐이며 로컬 포트 `3101`·`3102`는 미전달 루프백으로 유지하고 시험용 서버 주소나 자격 증명은 브라우저·문서·로그에 남기지 않는다(Q-004).
+복사하지 않을 것: 브라우저용 `NEXT_PUBLIC_API_URL`, API 포트 전달 안내, `@mswjs/data` 메모리 DB, 인증·역할(`auth.tsx`, `authorization.ts`, `auth.setup.ts`, `storageState`), 토론·댓글 예제, 첫 화면이 쓰지 않는 `ui/` 부품(필요한 요청이 스토리와 함께 추가), Playwright HTML 리포트·트레이스·로그 아티팩트 업로드. 전달하는 포트는 화면 `3000`(Private) 하나뿐이며 로컬 포트 `3101`·`3102`는 미전달 루프백으로 유지하고 시험용 서버 주소나 자격 증명은 브라우저·문서·로그에 남기지 않는다(Q-004).
+
+공용 UI 패키지는 고정본 v0.0.2의 `ui/` 관행을 따르되, 의존성은 현재 안정 버전입니다: Tailwind 4는 `@config`로 고정본과 같은 프리셋(`tailwind-preset.cjs`)을 읽고, `ui/`는 Next.js에 묶이지 않는 패키지라 Storybook 프레임워크는 `@storybook/react-vite`입니다. `Button`은 로딩 표시(`Spinner`)를 쓰는 부품이 생길 때 그 부품과 함께 `isLoading`을 더하며, `asChild`일 때는 자식 요소 하나를 그대로 렌더합니다.
 
 [기능 지도](FEATURE_MAP.md) | [버전](VERSIONS.md) | [질문과 답](OPEN_QUESTIONS.md)

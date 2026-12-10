@@ -5,6 +5,7 @@ const nextConfig = {
     agentUpgrade: false,
   },
   reactStrictMode: true,
+  transpilePackages: ['@repo/ui'],
 };
 
 export default nextConfig;

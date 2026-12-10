@@ -6,18 +6,8 @@ default:
 install:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ -f package.json ]; then
-      yarn install --frozen-lockfile --ignore-scripts
-    else
-      echo "app/: absent; root mutation tools are not configured yet"
-    fi
-    if [ -d app ]; then
-      [ -f app/package.json ] || { echo "app/package.json: configuration is missing" >&2; exit 1; }
-      [ -f app/yarn.lock ] || { echo "app/yarn.lock: configuration is missing" >&2; exit 1; }
-      yarn --cwd app install --frozen-lockfile --ignore-scripts
-    else
-      echo "app/: absent; app installation is pending"
-    fi
+    [ -f yarn.lock ] || { echo "yarn.lock: configuration is missing" >&2; exit 1; }
+    yarn install --frozen-lockfile --ignore-scripts
 
 install-browsers:
     #!/usr/bin/env bash
@@ -31,7 +21,6 @@ up:
     set -euo pipefail
     [ -d app ] || { echo "app/: absent; no local stand-in is configured"; exit 0; }
     [ -f app/package.json ] || { echo "app/package.json: configuration is missing" >&2; exit 1; }
-    [ -f app/yarn.lock ] || { echo "app/yarn.lock: configuration is missing" >&2; exit 1; }
     yarn --cwd app mock:start
 
 down:
@@ -54,6 +43,8 @@ lint: code-rules
     set -euo pipefail
     tool_tmp="$(mktemp -d)"
     trap 'rm -rf "$tool_tmp"' EXIT
+    TMPDIR="$tool_tmp" yarn --cwd ui --silent lint
+    TMPDIR="$tool_tmp" yarn --cwd ui --silent check-types
     if [ -d app ]; then
       [ -f app/package.json ] || { echo "app/package.json: configuration is missing" >&2; exit 1; }
       grep -q '"lint":' app/package.json || { echo "app/package.json: lint script is missing" >&2; exit 1; }
@@ -67,6 +58,7 @@ lint: code-rules
 format:
     #!/usr/bin/env bash
     set -euo pipefail
+    yarn --cwd ui --silent lint --fix
     if [ -d app ]; then
       [ -f app/package.json ] || { echo "app/package.json: configuration is missing" >&2; exit 1; }
       grep -q '"lint":' app/package.json || { echo "app/package.json: lint script is missing" >&2; exit 1; }
@@ -100,10 +92,17 @@ test-app:
       echo "app/: absent; app unit and integration tests are pending"
     fi
 
+test-ui:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tool_tmp="$(mktemp -d)"
+    trap 'rm -rf "$tool_tmp"' EXIT
+    TMPDIR="$tool_tmp" yarn --cwd ui --silent vitest run
+
 test-scripts:
     node --test 'scripts/*.test.mjs'
 
-test: test-app test-scripts
+test: test-ui test-app test-scripts
 
 [private]
 e2e-run *args:
@@ -150,6 +149,11 @@ test-one file:
         tool_tmp="$(mktemp -d)"
         trap 'rm -rf "$tool_tmp"' EXIT
         TMPDIR="$tool_tmp" yarn --cwd app --silent test --run {{ quote(trim_start_match(file, "app/")) }}
+        ;;
+      ui/*)
+        tool_tmp="$(mktemp -d)"
+        trap 'rm -rf "$tool_tmp"' EXIT
+        TMPDIR="$tool_tmp" yarn --cwd ui --silent vitest run {{ quote(trim_start_match(file, "ui/")) }}
         ;;
       *)
         node --test {{ quote(file) }}
@@ -210,6 +214,12 @@ demo:
       http://127.0.0.1:3000/
     trap - ERR INT TERM
     echo "Private screen is ready on Codespaces port 3000. Port 3101 remains unforwarded."
+
+storybook:
+    yarn --cwd ui --silent storybook
+
+build-storybook:
+    yarn --cwd ui --silent build-storybook --quiet
 
 secrets:
     docker run --rm -v "{{justfile_directory()}}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 dir /repo --config /repo/.gitleaks.toml --redact

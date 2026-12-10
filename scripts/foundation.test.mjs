@@ -151,7 +151,7 @@ it('fails with a configuration error when app or acceptance targets are incomple
   assert.match(results.lintWithoutScript.stderr, /app\/package\.json: lint script is missing/)
   assert.match(results.testWithoutScript.stderr, /app\/package\.json: test script is missing/)
   assert.match(results.lintWithoutTypes.stderr, /app\/package\.json: check-types script is missing/)
-  assert.match(results.installWithoutLockfile.stderr, /app\/yarn\.lock: configuration is missing/)
+  assert.match(results.installWithoutLockfile.stderr, /^yarn\.lock: configuration is missing/m)
   assert.match(
     results.acceptanceWithoutTarget.stderr,
     /scripts\/screen-acceptance\.test\.mjs: acceptance test is missing/,

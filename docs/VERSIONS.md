@@ -1,6 +1,6 @@
 # 버전과 공통 실행 기준
 
-버전은 `.harness/toolchain.yml`, 루트 `package.json`·`yarn.lock`, `app/package.json`·`app/yarn.lock`, `justfile`, `.github/workflows/ci.yml`에 고정한다.
+버전은 `.harness/toolchain.yml`, 루트 `package.json`·`yarn.lock`(yarn workspace: `app`, `ui`), `app/package.json`, `ui/package.json`, `justfile`, `.github/workflows/ci.yml`에 고정한다.
 
 ## 부트스트랩 도구체인
 
@@ -9,30 +9,45 @@
 | 도구 | 버전 | 고정하는 곳 | 용도 |
 | --- | --- | --- | --- |
 | Node.js | 22 (`22.24.0`) | `.harness/toolchain.yml`, `package.json`(`>=22.0.0`), `app/package.json` | 앱·하네스 스크립트·변이 검사·테스트 실행 |
-| yarn | 1.22.22 | `.harness/toolchain.yml` | 루트·앱 잠금 파일 설치(`--frozen-lockfile --ignore-scripts`) |
+| yarn | 1.22.22 | `.harness/toolchain.yml` | 루트 workspace 잠금 파일 설치(`--frozen-lockfile --ignore-scripts`) |
 | just | 1.58.0 | `.harness/toolchain.yml` | 공통 실행 명령(`justfile`) |
 | uv | 0.13.9 | `.harness/toolchain.yml` | `spec-kit` CLI 설치 및 실행 |
 | spec-kit (`specify-cli`) | v1.4.3 | `.harness/toolchain.yml` | 명세·계획 작업 도구 |
 | PyYAML | 6.0.4 | `.harness/toolchain.yml` | 프리셋·스크립트 YAML 파싱 |
 | Docker | 호스트 제공(`docker: true`) | `.harness/toolchain.yml` | `just secrets` 비밀 스캔 컨테이너 실행 |
 
-## 앱 패키지 기준 (`app/package.json`, `app/yarn.lock`)
+## 앱 패키지 기준 (`app/package.json`, 루트 `yarn.lock`)
 
 | 도구 | 버전 | 고정하는 곳 | 용도 |
 | --- | --- | --- | --- |
-| `next` | 16.5.1 | `app/package.json`, `app/yarn.lock` | Next.js App Router 비공개 확인 화면과 `proxy.ts` |
-| `react`, `react-dom` | 19.3.1 | `app/package.json`, `app/yarn.lock` | 서버·화면 렌더링 |
-| `typescript` | 6.0.3 | `app/package.json`, `app/yarn.lock` | 정적 타입 검사(`tsc --noEmit`) |
-| `zod` | 4.6.7 | `app/package.json`, `app/yarn.lock` | `STANDIN_API_URL` 환경 변수와 `/connection` 응답 검증 |
-| `vitest` | 5.1.2 | `app/package.json`, `app/yarn.lock`, 루트 `package.json` | 단위·화면 통합 테스트(루트 Stryker 러너와 버전 일치) |
-| `vite`, `@vitejs/plugin-react`, `vite-tsconfig-paths`, `jsdom` | 8.4.2 / 6.3.1 / 6.1.1 / 31.0.1 | `app/package.json`, `app/yarn.lock` | Vitest 실행 환경 및 `@/` 경로 별칭 |
-| `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom` | 16.3.3 / 10.4.2 / 8.0.0 | `app/package.json`, `app/yarn.lock` | 화면 통합 테스트 단언 |
-| `msw` | 2.15.0 | `app/package.json`, `app/yarn.lock` | Vitest·시험용 HTTP 서버 공통 핸들러(MSW v2 호환 고정) |
-| `@mswjs/http-middleware`, `express`, `tsx` | 0.10.3 / 5.3.0 / 4.23.15 | `app/package.json`, `app/yarn.lock` | `app/mock-server.ts` 루프백 HTTP 시험용 서버(`127.0.0.1:3101`) |
-| `@playwright/test` | 1.65.2 | `app/package.json`, `app/yarn.lock` | Chromium 브라우저 자동 확인(`app/playwright.config.ts`, `app/e2e/tests/smoke.spec.ts`) |
-| `eslint`, `eslint-config-next` | 10.16.0 / 16.5.1 | `app/package.json`, `app/yarn.lock` | flat config(`app/eslint.config.mjs`) 린트 검사 |
+| `next` | 16.5.1 | `app/package.json`, `yarn.lock` | Next.js App Router 비공개 확인 화면과 `proxy.ts` |
+| `react`, `react-dom` | 19.3.1 | `app/package.json`, `yarn.lock` | 서버·화면 렌더링 |
+| `typescript` | 6.0.3 | `app/package.json`, `yarn.lock` | 정적 타입 검사(`tsc --noEmit`) |
+| `zod` | 4.6.7 | `app/package.json`, `yarn.lock` | `STANDIN_API_URL` 환경 변수와 `/connection` 응답 검증 |
+| `vitest` | 5.1.2 | `app/package.json`, `yarn.lock`, 루트 `package.json` | 단위·화면 통합 테스트(루트 Stryker 러너와 버전 일치) |
+| `vite`, `@vitejs/plugin-react`, `vite-tsconfig-paths`, `jsdom` | 8.4.2 / 6.3.1 / 6.1.1 / 31.0.1 | `app/package.json`, `yarn.lock` | Vitest 실행 환경 및 `@/` 경로 별칭 |
+| `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom` | 16.3.3 / 10.4.2 / 8.0.0 | `app/package.json`, `yarn.lock` | 화면 통합 테스트 단언 |
+| `msw` | 2.15.0 | `app/package.json`, `yarn.lock` | Vitest·시험용 HTTP 서버 공통 핸들러(MSW v2 호환 고정) |
+| `@mswjs/http-middleware`, `express`, `tsx` | 0.10.3 / 5.3.0 / 4.23.15 | `app/package.json`, `yarn.lock` | `app/mock-server.ts` 루프백 HTTP 시험용 서버(`127.0.0.1:3101`) |
+| `@playwright/test` | 1.65.2 | `app/package.json`, `yarn.lock` | Chromium 브라우저 자동 확인(`app/playwright.config.ts`, `app/e2e/tests/smoke.spec.ts`) |
+| `eslint`, `eslint-config-next` | 10.16.0 / 16.5.1 | `app/package.json`, `yarn.lock` | flat config(`app/eslint.config.mjs`) 린트 검사 |
 
-`@mswjs/data`, 인증·역할 라이브러리, 공용 UI 카탈로그(Storybook)는 포함하지 않는다.
+| `@repo/ui` | 0.0.1 (workspace) | `app/package.json` | 공용 UI 패키지(`ui/`)의 부품 |
+| `tailwindcss`, `@tailwindcss/postcss`, `postcss` | 4.3.5 / 4.3.5 / 8.5.34 | `app/package.json`, `yarn.lock` | `app/src/styles/globals.css`가 `@config`로 `app/tailwind.config.cjs`(ui 프리셋)를 읽음 |
+
+`@mswjs/data`와 인증·역할 라이브러리는 포함하지 않는다.
+
+## 공용 UI 패키지 기준 (`ui/package.json`, 루트 `yarn.lock`)
+
+| 도구 | 버전 | 고정하는 곳 | 용도 |
+| --- | --- | --- | --- |
+| `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge` | 1.5.0 / 0.7.1 / 2.1.1 / 3.7.3 | `ui/package.json`, `yarn.lock` | `asChild`, 변형(`cva`), 클래스 병합(`cn`) |
+| `tailwindcss`, `@tailwindcss/postcss`, `postcss` | 4.3.5 / 4.3.5 / 8.5.34 | `ui/package.json`, `yarn.lock` | 토큰 프리셋(`tailwind-preset.cjs`)과 Storybook 스타일 |
+| `storybook`, `@storybook/react-vite`, `@storybook/addon-docs`, `@storybook/addon-a11y` | 11.0.2 | `ui/package.json`, `yarn.lock` | 부품 카탈로그(`just storybook`, `just build-storybook`) |
+| `react`, `react-dom` | 19.3.1 | `ui/package.json`(peer·dev), `yarn.lock` | 앱과 같은 React |
+| `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom` | 5.1.2 / 6.3.1 / 31.0.1 / 16.3.3 / 8.0.0 | `ui/package.json`, `yarn.lock` | 부품 동작 테스트(`just test-ui`) |
+| `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-storybook` | 10.16.0 / 10.0.1 / 8.75.0 / 7.1.1 / 11.0.2 | `ui/package.json`, `yarn.lock` | flat config(`ui/eslint.config.mjs`), 앱 별칭(`@/`) 가져오기 금지 |
+| `typescript` | 6.0.3 | `ui/package.json`, `yarn.lock` | 정적 타입 검사 |
 
 ## 루트 변이 검사·보안 도구
 
@@ -47,15 +62,16 @@
 
 `justfile`은 `.harness/config.yml`에 등록된 공통 명령을 제공한다.
 
-- `just install`: 루트와 `app/`에서 `yarn install --frozen-lockfile --ignore-scripts`를 실행한다.
-- `just lint`: `node .harness/bin/code-rules.mjs`와 `app/`의 `lint`, `check-types`를 실행한다.
-- `just format`: `app/`에서 `yarn --cwd app --silent lint --fix`를 실행한다.
-- `just test`: `test-app`(`yarn --cwd app --silent test --run`, `app/vitest.config.ts`가 `src/**/*.{test,spec}.{ts,tsx}`만 탐색)과 `test-scripts`(`node --test 'scripts/*.test.mjs'`, 실제 HTTP 가드 `scripts/screen-acceptance.test.mjs` 포함)를 실행한다.
-- `just test-one <file>`: `app/e2e/*` 파일은 `just e2e-run`으로 Playwright 단일 실행, 그 외 `app/` 파일은 Vitest 단일 실행, 루트 스크립트 테스트는 `node --test`로 실행한다.
+- `just install`: 루트 workspace(`app`, `ui`)에서 `yarn install --frozen-lockfile --ignore-scripts`를 실행한다.
+- `just lint`: `node .harness/bin/code-rules.mjs`와 `ui/`, `app/`의 `lint`, `check-types`를 실행한다.
+- `just format`: `ui/`와 `app/`에서 `lint --fix`를 실행한다.
+- `just test`: `test-ui`(`ui/`의 Vitest), `test-app`(`yarn --cwd app --silent test --run`, `app/vitest.config.ts`가 `src/**/*.{test,spec}.{ts,tsx}`만 탐색)과 `test-scripts`(`node --test 'scripts/*.test.mjs'`, 실제 HTTP 가드 `scripts/screen-acceptance.test.mjs` 포함)를 실행한다.
+- `just test-one <file>`: `app/e2e/*` 파일은 `just e2e-run`으로 Playwright 단일 실행, 그 외 `app/`·`ui/` 파일은 각 패키지의 Vitest 단일 실행, 루트 스크립트 테스트는 `node --test`로 실행한다.
 - `just up` / `just down`: `app/mock-server.ts`(`127.0.0.1:3101`, 미전달)를 중복 기동 없이 준비 확인과 함께 시작·중지(`.scratch/mock-server.pid`, `.scratch/mock-server.owner`)하고, `just down`은 `.scratch/private-screen/app.pid`의 비공개 화면 프로세스도 함께 중지한다.
 - `just demo`: Codespaces 환경에서 `gh codespace ports`로 포트 `3000`(Private)과 포트 `3101`(미전달)을 사전 확인한 뒤 시험용 서버와 비공개 화면(`127.0.0.1:3000`)을 백그라운드 실행하고, 접속 링크나 자격 증명 없이 포트 `3000` 준비 안내만 출력한다.
 - `just accept`: `just lint`를 실행한 뒤 `just e2e-run`으로 Playwright Chromium 단일 여정(`app/e2e/tests/smoke.spec.ts`, `SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`)을 로컬 미전달 루프백 포트(`127.0.0.1:3102`, 시험용 서버 `127.0.0.1:3101`)에서 실행한다. 실행별 임시 디렉터리(`.scratch/browser-acceptance.*`)를 사용하고, 시험용 서버가 실행 중이 아닐 때만 소유자 표시(`.scratch/mock-server.owner`)와 함께 `just up`으로 시작해 종료 시 자신이 띄운 서버와 임시 디렉터리를 정리한다. 실제 HTTP 가드(`scripts/screen-acceptance.test.mjs`)는 `just test`에서 계속 실행한다.
-- `just mutation-changed`: `scripts/mutation.mjs`를 실행해 변경된 `app/src` 파일의 변이 점수가 임계치(기본 70%) 이상인지 검증한다.
+- `just storybook` / `just build-storybook`: `ui/`의 Storybook을 포트 `6006`에 띄우거나 정적 빌드해 모든 스토리가 렌더되는지 확인한다.
+- `just mutation-changed`: `scripts/mutation.mjs`를 실행해 변경된 `app/src`·`ui/src` 파일의 변이 점수가 임계치(기본 70%) 이상인지 검증한다.
 
 ## CI 작업 구성 (`.github/workflows/ci.yml`)
 

@@ -26,6 +26,10 @@ test('shows the response from the stand-in on the confirmation screen', async ()
     screen.getByRole('heading', { name: '시험용 연결 확인' }),
   ).toBeInTheDocument();
   expect(screen.getByText(standInMessage)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '다시 확인' })).toHaveAttribute(
+    'href',
+    '/',
+  );
   expect(metadata.title).toBe('시험용 연결 확인');
   expect(dynamic).toBe('force-dynamic');
   expect(document.documentElement.lang).toBe('ko');

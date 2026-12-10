@@ -5,7 +5,8 @@
     "!**/__tests__/**",
     "!**/*.test.{ts,tsx,mjs}",
     "!**/*.stories.tsx",
-    "!**/*.d.ts"
+    "!**/*.d.ts",
+    "ui/src/**/*.{ts,tsx}"
   ],
   "no_comments": {
     "paths": [
@@ -13,7 +14,9 @@
       "scripts/**/*.{sh,mjs,py}",
       "!**/__tests__/**",
       "!app/src/testing/**",
-      "!**/*.d.ts"
+      "!**/*.d.ts",
+      "ui/src/**/*.{ts,tsx,css}",
+      "!ui/src/testing/**"
     ],
     "allow": [
       "^/// <reference ",
@@ -25,14 +28,17 @@
     "app/src/testing/**",
     "app/__mocks__/**",
     "app/mock-server.ts",
-    "!**/*.d.ts"
+    "!**/*.d.ts",
+    "ui/src/testing/**",
+    "ui/__mocks__/**"
   ],
   "legacy": [],
   "pyramid": {
     "tests": [
       "app/src/**/__tests__/**/*.test.{ts,tsx}",
       "scripts/*.test.mjs",
-      "app/e2e/tests/*.spec.ts"
+      "app/e2e/tests/*.spec.ts",
+      "ui/src/**/__tests__/**/*.test.{ts,tsx}"
     ],
     "test_case": {
       "**/*.{ts,tsx}": "^\\s*(it|test)(\\.each\\([^)]*\\))?\\(",
@@ -170,8 +176,41 @@
     },
     "design-system": {
       "config": {
+        "product": {
+          "roots": {
+            "ui": "ui"
+          }
+        },
+        "commands": {
+          "test_one": {
+            "ui": "just test-one {file}"
+          }
+        },
         "paths": {
-          "ui_catalog": "app/src/components/ui"
+          "ui": [
+            "ui/src"
+          ],
+          "ui_catalog": "ui/src/components"
+        }
+      },
+      "code_rules": {
+        "implementation": [
+          "ui/src/**/*.{ts,tsx}"
+        ],
+        "no_comments": {
+          "paths": [
+            "ui/src/**/*.{ts,tsx,css}",
+            "!ui/src/testing/**"
+          ]
+        },
+        "test_support": [
+          "ui/src/testing/**",
+          "ui/__mocks__/**"
+        ],
+        "pyramid": {
+          "tests": [
+            "ui/src/**/__tests__/**/*.test.{ts,tsx}"
+          ]
         }
       }
     }

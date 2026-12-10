@@ -1,17 +1,17 @@
 # harness-kit per-repository configuration. The plugin's skills and agents read this file instead of
 # hard-coding commands or paths, so the same plugin drives any repository built from a harness reference.
 version: 1
-plugin: harness-kit@0.0.2
+plugin: harness-kit@0.0.3
 
 # Where agents look for few-shot examples. Always this reference codebase, never invented code.
 reference:
   repo: hy2219/demo-reference # the reference codebase the requester chose at harness-start (owner/name), the few-shot source
-  ref: v0.0.1 # its release tag v<version> (its harness.manifest.yml → version)
+  ref: v0.0.2 # its release tag v<version> (its harness.manifest.yml → version)
 
 # The optional capabilities this repository uses (harness.manifest.yml → capabilities). `capabilities.mjs apply` writes the chosen ids
 # and merges each one's fragment, after the stack pack's, into this file, code-rules.json, .env.template and copilot-setup-steps.yml.
 # code-rules.mjs rejects an entry that belongs only to a capability not listed here.
-capabilities: [e2e]
+capabilities: [e2e, design-system]
 
 # The product, from the interview (harness-start §1). Skills read names and package roots here instead of guessing them.
 # The stack pack and each chosen capability add their own keys.
@@ -22,6 +22,7 @@ product:
   roots: # package root directories
     app: app
     scripts: scripts
+    ui: ui
 
 language:
   code: en # identifiers, code, and the agent, skill and instruction files (agents read them)
@@ -43,6 +44,7 @@ commands:
   test_one: # one test per package: <package>: <command with {test}, or {file}: the path inside the package>, from the stack pack and the capabilities
     app: just test-one {file}
     scripts: just test-one {file}
+    ui: just test-one {file}
 
 paths:
   harness_source: [justfile] # files a [no-story] install or update commit may change without a slice (the commit hook lets them through); product code still needs one
@@ -54,8 +56,9 @@ paths:
   open_questions: docs/OPEN_QUESTIONS.md
   decisions: docs/DECISIONS.md
   versions: docs/VERSIONS.md
-  ui: [app/src] # UI source roots: a slice whose Touches fall under them records commands.web_scan at stage 10
+  ui: [app/src, ui/src] # UI source roots: a slice whose Touches fall under them records commands.web_scan at stage 10
   presets: .harness/presets # the spec-kit preset, copied from the reference at install and update
+  ui_catalog: ui/src/components
 
 roles: # what each pipeline role changes. Files are never assigned by folder; a test file is whatever .harness/code-rules.json calls a test.
   spec-aligner: specs, docs and the PR body

@@ -36,6 +36,8 @@
 
 ## 기본 거부 경로 구조 (`proxy.ts`)
 
+> 이후 제거됨: 경로 이름 규칙이 Next 16 정적 자산(`_`로 시작하거나 `%5B…%5D`, `%40`가 든 청크)까지 막아 버튼 등 화면 동작이 멈추고, 새 화면·API마다 허용 목록을 고쳐야 했다. 외부 접근은 Codespaces Private 포트가 막으므로 `proxy.ts`·`screen-access.ts`와 그 테스트를 뺐다. AC-3은 `spec.md`의 현재 문구와 `smoke.spec.ts`의 정적 자산 확인으로 검증한다. 지운 테스트를 가리키던 이 슬라이스의 진행 기록(`.slice-state.json`)도 함께 뺐다: 이 슬라이스는 끝난 기반으로만 남는다.
+
 현행 Next.js 규약에 따라 `app/src/proxy.ts`를 사용한다. 판단 로직은 순수 함수 `app/src/lib/screen-access.ts`에 두고 `app/src/proxy.ts`가 모든 요청을 위임한다.
 
 - **허용 메서드**: `GET`, `HEAD`만 허용. `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS` 등 모든 쓰기·기타 메서드는 경로와 무관하게 `403`(`Cache-Control: no-store`)으로 거부.

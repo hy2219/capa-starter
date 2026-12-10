@@ -5,9 +5,16 @@ import { expect, test } from '@playwright/test';
 
 test('SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다', async ({
   page,
-  request,
 }) => {
+  const failedAssets: string[] = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/_next/') && response.status() >= 400) {
+      failedAssets.push(response.url());
+    }
+  });
+
   await page.goto('/');
+  await page.waitForLoadState('networkidle');
 
   await expect(page).toHaveURL('/');
   await expect(
@@ -26,15 +33,5 @@ test('SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다', async
   await mkdir(dirname(screenshotPath), { recursive: true });
   await page.locator('body').screenshot({ path: screenshotPath });
 
-  // Given a running confirmation screen, When disallowed paths are requested,
-  // Then each request is refused without caching.
-  const deniedResponses = await Promise.all([
-    request.get('/other'),
-    request.get('/connection'),
-  ]);
-
-  for (const response of deniedResponses) {
-    expect(response.status()).toBe(403);
-    expect(response.headers()['cache-control']).toBe('no-store');
-  }
+  expect(failedAssets).toEqual([]);
 });

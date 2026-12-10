@@ -20,7 +20,7 @@
 
 | 도구 | 버전 | 고정하는 곳 | 용도 |
 | --- | --- | --- | --- |
-| `next` | 16.5.1 | `app/package.json`, `yarn.lock` | Next.js App Router 비공개 확인 화면과 `proxy.ts` |
+| `next` | 16.5.1 | `app/package.json`, `yarn.lock` | Next.js App Router 비공개 확인 화면 |
 | `react`, `react-dom` | 19.3.1 | `app/package.json`, `yarn.lock` | 서버·화면 렌더링 |
 | `typescript` | 6.0.3 | `app/package.json`, `yarn.lock` | 정적 타입 검사(`tsc --noEmit`) |
 | `zod` | 4.6.7 | `app/package.json`, `yarn.lock` | `STANDIN_API_URL` 환경 변수와 `/connection` 응답 검증 |

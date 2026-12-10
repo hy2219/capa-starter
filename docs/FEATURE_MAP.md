@@ -5,7 +5,7 @@
 
 | ID | 기능 | 진입점 | 사전 조건 | 단계 | 기대하는 증거 | 검사 |
 | --- | --- | --- | --- | --- | --- | --- |
-| SKEL-01 | 비공개 확인 화면에서 시험용 가짜 응답 한 건 보기 | Codespaces Ports 탭의 포트 `3000` (Private, `/`) | `just demo`로 시험용 서버(`127.0.0.1:3101`, 미전달)와 비공개 화면(`127.0.0.1:3000`) 실행 | Ports 탭에서 포트 `3000`으로 `/`를 엶. 시험용 서버를 중지한 상태에서 `/`를 다시 엶. 허용되지 않은 경로(`/connection`, `/other`)나 쓰기 메서드(`POST /`)로 요청함. | 정상 시 `/`에 머무르며 "시험용 연결 확인"과 "시험용 응답입니다."가 보임. 시험용 서버 중지·오류·잘못된 형식 시 "시험용 연결 확인"과 "시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요."가 보이고 시험용 서버 주소나 내부 오류는 표시되지 않음. 비허용 경로(`/connection`, `/other`)와 `POST /`는 `403`(`Cache-Control: no-store`)으로 거부됨. | `src/app/__tests__/connection.test.tsx`, `src/lib/__tests__/screen-access.test.ts`, `src/__tests__/proxy.test.ts`, `scripts/screen-acceptance.test.mjs` (`just test`), `e2e/tests/smoke.spec.ts` (`just accept`) |
+| SKEL-01 | 비공개 확인 화면에서 시험용 가짜 응답 한 건 보기 | Codespaces Ports 탭의 포트 `3000` (Private, `/`) | `just demo`로 시험용 서버(`127.0.0.1:3101`, 미전달)와 비공개 화면(`127.0.0.1:3000`) 실행 | Ports 탭에서 포트 `3000`으로 `/`를 엶. 시험용 서버를 중지한 상태에서 `/`를 다시 엶. 허용되지 않은 경로(`/connection`, `/other`)나 쓰기 메서드(`POST /`)로 요청함. | 정상 시 `/`에 머무르며 "시험용 연결 확인"과 "시험용 응답입니다."가 보임. 시험용 서버 중지·오류·잘못된 형식 시 "시험용 연결 확인"과 "시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요."가 보이고 시험용 서버 주소나 내부 오류는 표시되지 않음. 화면에 필요한 Next 정적 자산(`/_next/*`) 요청은 모두 성공함. | `src/app/__tests__/connection.test.tsx`, `scripts/screen-acceptance.test.mjs` (`just test`), `e2e/tests/smoke.spec.ts` (`just accept`) |
 
 ## 인수 조건과 검증 연결
 
@@ -13,14 +13,14 @@
 | --- | --- | --- |
 | AC-1 | 소유자가 `/`를 열면 시험용 서버(`127.0.0.1:3101`) 응답을 받아 "시험용 연결 확인"과 "시험용 응답입니다."를 표시 | `src/app/__tests__/connection.test.tsx` (`shows the response from the stand-in on the confirmation screen`), `scripts/screen-acceptance.test.mjs` (`SKEL-01 renders the response through the running screen`, `just test` 실제 HTTP 가드), `e2e/tests/smoke.spec.ts` (`SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`, `just accept` Playwright Chromium 단일 여정) |
 | AC-2 | 시험용 서버 무응답·오류·형식 불일치·시간 초과 시 "시험용 연결 확인"과 "시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요."를 표시하고 내부 주소·오류를 숨김 | `src/app/__tests__/connection.test.tsx` (`reports unavailable and invalid responses without exposing the stand-in: aborted \| non-ok \| invalid \| hanging`) |
-| AC-3 | `/`와 안전한 Next 프레임워크 정적 자산(`/_next/static/*`)의 `GET`/`HEAD` 외 모든 요청을 `403`(`Cache-Control: no-store`)으로 기본 거부하고, 시험용 서버는 `127.0.0.1:3101` 미전달로 `GET /connection` 외 요청을 거부하며 브라우저에 시험용 서버 주소나 인증 값을 전달하지 않음 | `src/lib/__tests__/screen-access.test.ts` (`denies every request except reading the approved screen and safe framework assets`), `src/__tests__/proxy.test.ts` (`enforces default deny in proxy with 403 and no-store`), `e2e/tests/smoke.spec.ts` (`SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`, 표본 비허용 경로 `/other`·`/connection` `403`·`no-store` 및 내부 주소 비노출) |
+| AC-3 | 외부 접근은 Codespaces Private 포트 `3000`이 막고(앱 안 경로 프록시 없음), 화면의 Next 정적 자산(`/_next/*`)은 모두 성공하며, 시험용 서버는 `127.0.0.1:3101` 미전달로 `GET /connection` 외 요청을 거부하고 브라우저에 시험용 서버 주소나 인증 값을 전달하지 않음 | `e2e/tests/smoke.spec.ts` (`SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`, 실패한 `/_next/*` 응답 없음 및 내부 주소 비노출), `scripts/screen-acceptance.test.mjs` (실제 HTTP 가드, 내부 주소 비노출) |
 
 ## 비공개 접근 실증 기준 (Q-004)
 
 Codespaces 포트 `3000`(Private)에서 실제로 확인한 동작 기준이다. 접속 URL 링크, 사용자 이름, 쿠키·토큰 등 민감 정보는 화면·로그·문서에 남기지 않는다.
 
 - 포트 구성: Codespaces Ports 탭에서 포트 `3000`만 Private으로 열리고 로컬 루프백 포트 `3101`(시험용 서버)과 `3102`(Playwright 로컬 테스트 앱)는 전달되지 않는다. `just demo`는 접속 링크 없이 포트 `3000` 준비 안내만 출력한다.
-- 소유자 요청: `GET /` 응답 상태 `200`, "시험용 연결 확인"과 "시험용 응답입니다." 표시. 추가 경로 `/connection`, `/other`와 `POST /` 요청은 `403` 거부.
+- 소유자 요청: `GET /` 응답 상태 `200`, "시험용 연결 확인"과 "시험용 응답입니다." 표시. 앱 안에서 경로를 거르지 않으므로 없는 경로는 Next 기본 `404`.
 - 익명 요청: 인증 없는 `GET /` 요청은 `302`로 차단되어 화면 내용에 접근 불가.
 - 시험용 서버(`127.0.0.1:3101`): `GET /connection`만 허용하며 그 외 경로와 `POST` 요청은 `403` 거부.
 - 시험용 서버 중지 상태: 실행 중인 화면 `/` 요청 시 "시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요."가 표시되고 시험용 서버 주소나 내부 오류 내용은 나타나지 않음.

@@ -5,12 +5,11 @@
 
 ```mermaid
 flowchart LR
-    BROWSER["Codespaces Private<br/>포트 3000 (Ports 탭)"] -->|"GET/HEAD /,<br/>/_next/static/*"| PROXY["app/src/proxy.ts<br/>기본 거부 403 no-store"]
+    BROWSER["Codespaces Private<br/>포트 3000 (Ports 탭)"] --> ROUTE
     subgraph APP["app/ (Next.js, 127.0.0.1:3000)"]
-        PROXY --> ROUTE["src/app/page.tsx<br/>layout.tsx, _components/connection-screen.tsx"]
+        ROUTE["src/app/page.tsx<br/>layout.tsx, _components/connection-screen.tsx"]
         ROUTE --> FEATURE["src/features/connection/api/get-connection.ts"]
         FEATURE --> ENV["src/config/env.ts<br/>STANDIN_API_URL (서버 전용)"]
-        PROXY --> ACCESS["src/lib/screen-access.ts"]
     end
     FEATURE -->|"GET /connection<br/>127.0.0.1:3101 (미전달)"| MOCK["시험용 서버 (127.0.0.1:3101)<br/>app/mock-server.ts (그 외 403)"]
     MOCK --> HANDLERS["src/testing/mocks/handlers/connection.ts<br/>MSW v2 핸들러"]
@@ -26,8 +25,6 @@ flowchart LR
 | `ui/` | 공용 UI 패키지 `@repo/ui`: 디자인 토큰(`tailwind-preset.cjs`, `src/foundations/tokens.stories.tsx`), 부품(`src/components/<name>/`: 컴포넌트·스토리·`index.ts`, 동작 테스트는 `__tests__/`), Storybook(`.storybook/`, 포트 `6006`) |
 | `app/src/app/` | 루트 레이아웃(`layout.tsx`, `@/styles/globals.css`로 Tailwind와 `ui/` 토큰 적용), 동적 서버 페이지(`page.tsx`), 표시 컴포넌트(`_components/connection-screen.tsx`), 화면 통합 테스트(`__tests__/connection.test.tsx`) |
 | `app/src/features/connection/api/` | 서버 전용 `GET /connection` 요청과 Zod 응답 검증(`get-connection.ts`) |
-| `app/src/lib/` | 기본 거부 경로·메서드 순수 규칙(`screen-access.ts`)과 단위 테스트(`__tests__/screen-access.test.ts`) |
-| `app/src/proxy.ts` | Next.js 요청 프록시와 단위 테스트(`app/src/__tests__/proxy.test.ts`) |
 | `app/src/config/` | 서버 전용 환경 변수 검증(`env.ts`), 예시 파일(`app/.env.example`) |
 | `app/src/testing/` | 테스트 지원: Vitest 설정(`setup-tests.ts`), MSW 서버(`mocks/server.ts`), 핸들러(`mocks/handlers/`) |
 | `app/e2e/tests/`, `app/playwright.config.ts` | Playwright Chromium 단일 여정(`smoke.spec.ts`, `SKEL-01: 확인 화면에 시험용 응답 한 건이 표시된다`)과 로컬 미전달 루프백 테스트 포트(`127.0.0.1:3102`) `webServer` 설정 |
@@ -38,7 +35,7 @@ flowchart LR
 
 ## 요청 하나가 지나는 길
 
-1. Codespaces 포트 `3000`(Private)으로 들어온 요청을 `app/src/proxy.ts`가 `app/src/lib/screen-access.ts`의 `isScreenAccessAllowed`로 검사한다. `GET`/`HEAD` 메서드의 `/`와 안전한 Next 프레임워크 정적 자산(`/_next/static/*`, 세그먼트 정규식 `^[A-Za-z0-9][A-Za-z0-9._-]*$`)만 통과시키고, 그 외 모든 경로(`/connection`, `/other`, `/_next/image`, `/_next/data` 등)와 메서드(`POST` 등)는 `403`(`Cache-Control: no-store`)으로 거부한다.
+1. 외부 접근은 Codespaces 포트 `3000`(Private)이 막는다: GitHub 로그인으로 이 Codespace에 접근할 수 있는 소유자만 화면을 연다. 앱 안에는 경로를 거르는 프록시가 없다(경로 이름 규칙으로 거르면 Next.js가 만드는 정적 자산 이름까지 막혀 화면이 동작하지 않고, 새 화면·API마다 허용 목록을 고쳐야 한다).
 2. `app/src/app/page.tsx`(동적 Server Component, `dynamic = 'force-dynamic'`)가 서버에서 `getConnection()`을 호출한다.
 3. `app/src/features/connection/api/get-connection.ts`는 `app/src/config/env.ts`로 검증한 `STANDIN_API_URL`(`http://127.0.0.1:3101` 고정, 사용자명·비밀번호·경로·쿼리·해시 금지)에 `GET /connection`(`cache: 'no-store'`, `redirect: 'error'`, 타임아웃 1초)을 보내고 Zod로 `{ message: string }`을 검증한다. 네트워크 중단, 시간 초과, 비정상 상태 코드, 형식 오류 시 내부 오류나 주소를 노출하지 않고 `"시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요."`를 반환한다.
 4. `app/src/app/_components/connection-screen.tsx`는 서버가 전달한 문장만 렌더링한다. `NEXT_PUBLIC_*` 환경 변수가 없어 브라우저에 시험용 서버 주소나 자격 증명이 전달되지 않는다.
@@ -67,7 +64,6 @@ flowchart LR
 | 디자인 토큰과 앱의 Tailwind 설정 | `ui/tailwind-preset.cjs`, `ui/src/foundations/tokens.stories.tsx`, `app/tailwind.config.cjs`, `app/src/styles/globals.css` |
 | 라우트 폴더 (동적 서버 페이지, 표시 화면, 화면 통합 테스트) | `app/src/app/page.tsx`, `app/src/app/_components/connection-screen.tsx`, `app/src/app/__tests__/connection.test.tsx` |
 | 루트 레이아웃 | `app/src/app/layout.tsx` |
-| 기본 거부 프록시와 접근 규칙 | `app/src/proxy.ts`, `app/src/lib/screen-access.ts`, `app/src/lib/__tests__/screen-access.test.ts`, `app/src/__tests__/proxy.test.ts` |
 | 서버 전용 읽기 요청 | `app/src/features/connection/api/get-connection.ts` |
 | 서버 전용 환경 변수 검증 | `app/src/config/env.ts`, `app/.env.example` |
 | 테스트 지원과 MSW v2 핸들러 | `app/src/testing/setup-tests.ts`, `app/src/testing/mocks/server.ts`, `app/src/testing/mocks/handlers/connection.ts`, `app/src/testing/mocks/handlers/index.ts` |

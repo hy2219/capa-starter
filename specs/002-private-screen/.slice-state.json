@@ -1,0 +1,3262 @@
+{
+  "slice": "002-private-screen",
+  "base": "774a2ef6a6563544ce1f8e9d60e488729e5fcfa6",
+  "startedAt": "2026-12-10T02:52:30.582Z",
+  "stage": "done",
+  "ac": null,
+  "acs": [
+    "AC-1",
+    "AC-2",
+    "AC-3"
+  ],
+  "cycles": [
+    {
+      "id": "T001",
+      "ac": "AC-1",
+      "kind": "red",
+      "test": "shows the response from the stand-in on the confirmation screen",
+      "file": "app/src/app/__tests__/connection.test.tsx",
+      "tests": [
+        {
+          "test": "shows the response from the stand-in on the confirmation screen",
+          "file": "app/src/app/__tests__/connection.test.tsx"
+        }
+      ],
+      "startedAt": "774a2ef6a6563544ce1f8e9d60e488729e5fcfa6",
+      "reviewedTest": "b33cb9b700aadc3991f65d30a21b4369902894b03b3dd989e9057c0fb2a25bff"
+    },
+    {
+      "id": "T002",
+      "ac": "AC-1",
+      "kind": "guard",
+      "test": "SKEL-01 renders the response through the running screen",
+      "file": "scripts/screen-acceptance.test.mjs",
+      "tests": [
+        {
+          "test": "SKEL-01 renders the response through the running screen",
+          "file": "scripts/screen-acceptance.test.mjs"
+        }
+      ],
+      "startedAt": "ba1fd36c6b005c418ce9c085342fcd81f65878bd"
+    },
+    {
+      "id": "T003",
+      "ac": "AC-2",
+      "kind": "red",
+      "test": "reports unavailable and invalid responses without exposing the stand-in",
+      "file": "app/src/app/__tests__/connection.test.tsx",
+      "tests": [
+        {
+          "test": "reports unavailable and invalid responses without exposing the stand-in",
+          "file": "app/src/app/__tests__/connection.test.tsx"
+        }
+      ],
+      "startedAt": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "reviewedTest": "66b9ed73870db7bc068ea26a3b76813cdc3c5f344b4a006ca3744e10aacf5098"
+    },
+    {
+      "id": "T004",
+      "ac": "AC-3",
+      "kind": "red",
+      "test": "denies every request except reading the approved screen and safe framework assets",
+      "file": "app/src/lib/__tests__/screen-access.test.ts",
+      "tests": [
+        {
+          "test": "denies every request except reading the approved screen and safe framework assets",
+          "file": "app/src/lib/__tests__/screen-access.test.ts"
+        },
+        {
+          "test": "enforces default deny in proxy with 403 and no-store",
+          "file": "app/src/__tests__/proxy.test.ts"
+        }
+      ],
+      "startedAt": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "reviewedTest": {
+        "app/src/lib/__tests__/screen-access.test.ts": "81de148c2c014ad8f8599ca03acdd9ce3ddf730d1576f87389722abb99800ccf",
+        "app/src/__tests__/proxy.test.ts": "6046de39b65dcc24a514d890928d07d6e58252e18bd6872565505290f96cfe20"
+      }
+    },
+    {
+      "id": "T002-reopened-1",
+      "ac": "AC-1",
+      "kind": "guard",
+      "test": "SKEL-01 renders the response through the running screen",
+      "file": "scripts/screen-acceptance.test.mjs",
+      "tests": [
+        {
+          "test": "SKEL-01 renders the response through the running screen",
+          "file": "scripts/screen-acceptance.test.mjs"
+        }
+      ],
+      "startedAt": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "reviewedTest": null
+    }
+  ],
+  "cycle": 5,
+  "acsDone": [
+    "AC-1",
+    "AC-2",
+    "AC-3"
+  ],
+  "reviewRounds": {
+    "5": 0
+  },
+  "driftRestarts": 0,
+  "blocked": null,
+  "seq": 160,
+  "verdicts": [
+    {
+      "seq": 1,
+      "stage": 1,
+      "ac": null,
+      "value": "SYNC",
+      "note": "updated T001, updated T002, updated T003, added T004, reordered waiting cycles to follow tasks.md",
+      "at": "2026-12-10T03:21:47.024Z"
+    },
+    {
+      "seq": 2,
+      "stage": 1,
+      "ac": null,
+      "value": "PASS",
+      "note": "spec-aligner: 비공개 경계, 단일 응답 계약, 단계별 테스트 및 참조 관행 정렬",
+      "at": "2026-12-10T03:21:47.129Z"
+    },
+    {
+      "seq": 7,
+      "stage": 2,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:27:07.332Z"
+    },
+    {
+      "seq": 11,
+      "stage": 4,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:27:36.514Z"
+    },
+    {
+      "seq": 12,
+      "stage": 5,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; 실제 가짜 처리기의 변형 응답이 화면에 표시됨",
+      "at": "2026-12-10T03:28:58.718Z"
+    },
+    {
+      "seq": 19,
+      "stage": 6,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "builder: explicit Vitest imports and MSW3 strict unhandled frame option",
+      "at": "2026-12-10T03:30:12.554Z"
+    },
+    {
+      "seq": 28,
+      "stage": 7,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "builder: isolated lint/test tool temp files; explicit Vitest imports and MSW3 strict unhandled frames",
+      "at": "2026-12-10T03:31:28.002Z"
+    },
+    {
+      "seq": 40,
+      "stage": 2,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:36:44.659Z"
+    },
+    {
+      "seq": 44,
+      "stage": 2,
+      "ac": "AC-2",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:37:50.503Z"
+    },
+    {
+      "seq": 48,
+      "stage": 4,
+      "ac": "AC-2",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:38:10.337Z"
+    },
+    {
+      "seq": 49,
+      "stage": 5,
+      "ac": "AC-2",
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; HTTP 경로 및 네 가지 실패 응답 검증",
+      "at": "2026-12-10T03:39:26.155Z"
+    },
+    {
+      "seq": 52,
+      "stage": 6,
+      "ac": "AC-2",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:39:32.865Z"
+    },
+    {
+      "seq": 57,
+      "stage": 7,
+      "ac": "AC-2",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:39:54.985Z"
+    },
+    {
+      "seq": 71,
+      "stage": 2,
+      "ac": "AC-3",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:42:18.168Z"
+    },
+    {
+      "seq": 79,
+      "stage": 4,
+      "ac": "AC-3",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:43:22.355Z"
+    },
+    {
+      "seq": 80,
+      "stage": 5,
+      "ac": "AC-3",
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; 허용 목록과 거부 기본 동작의 경계 확인",
+      "at": "2026-12-10T03:44:35.407Z"
+    },
+    {
+      "seq": 83,
+      "stage": 6,
+      "ac": "AC-3",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:44:42.984Z"
+    },
+    {
+      "seq": 88,
+      "stage": 7,
+      "ac": "AC-3",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T03:45:06.875Z"
+    },
+    {
+      "seq": 112,
+      "stage": 8,
+      "ac": null,
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; Tidy-ups: 프록시 중복 검사 축소, 비공개 시연 준비와 HTTP 정리; builder: cebcdbc, 앱 변이 점수 100%",
+      "at": "2026-12-10T03:54:42.186Z"
+    },
+    {
+      "seq": 113,
+      "stage": 9,
+      "ac": null,
+      "value": "HANDOFF",
+      "note": "to builder (the cycle's test): problem: 실제 just demo의 HTTP 시험 응답이 MSW 3 호환성 문제로 500이고 HTTP 가드는 별도 서버를 사용함. ask: 해당 가드가 실제 mock-server.ts를 실행하도록 수정하고 같은 처리기로 실제 응답을 복구. done when: 실제 HTTP 가드와 just demo가 통과하며 3101 미전달과 비공개 경계 유지. T002",
+      "at": "2026-12-10T03:56:24.585Z"
+    },
+    {
+      "seq": 125,
+      "stage": 2,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T04:01:06.792Z"
+    },
+    {
+      "seq": 126,
+      "stage": 5,
+      "ac": "AC-1",
+      "value": "NEEDS_FIX",
+      "note": "reviewer: blocking finding | scripts/screen-acceptance.test.mjs | Guard still binds stand-in 3101, so concurrent acceptance can race and the required ephemeral-loopback isolation is not implemented. | builder",
+      "at": "2026-12-10T04:01:22.593Z"
+    },
+    {
+      "seq": 130,
+      "stage": 2,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T04:02:08.367Z"
+    },
+    {
+      "seq": 131,
+      "stage": 5,
+      "ac": "AC-1",
+      "value": "NEEDS_FIX",
+      "note": "reviewer: | blocking | scripts/screen-acceptance.test.mjs | AC-1 가드에 AC-3 거부 조건이 섞임. 실제 stand-in 거부는 별도 stage-9 증거로 확인; 현재 가드는 실제 성공 경로를 계속 검증 | builder |",
+      "at": "2026-12-10T04:04:22.199Z"
+    },
+    {
+      "seq": 135,
+      "stage": 2,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T04:05:41.374Z"
+    },
+    {
+      "seq": 136,
+      "stage": 5,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; HTTP 가드가 실제 시험용 서버와 화면의 성공 조건만 검증",
+      "at": "2026-12-10T04:06:14.661Z"
+    },
+    {
+      "seq": 139,
+      "stage": 6,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T04:06:27.531Z"
+    },
+    {
+      "seq": 144,
+      "stage": 7,
+      "ac": "AC-1",
+      "value": "PASS",
+      "note": "slice stage: every run this stage needs is recorded",
+      "at": "2026-12-10T04:06:52.790Z"
+    },
+    {
+      "seq": 149,
+      "stage": 8,
+      "ac": null,
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; HTTP 가드는 기존 시험용 서버를 재사용하므로 별도 응답 경로를 두지 않음",
+      "at": "2026-12-10T04:08:26.685Z"
+    },
+    {
+      "seq": 155,
+      "stage": 9,
+      "ac": null,
+      "value": "PASS",
+      "note": "builder: AC-1 화면 및 실제 HTTP 가드, AC-2 실패 테스트, AC-3 허용 목록 테스트; Private 3000 익명 302/소유자 200, 기타 경로와 쓰기 403, 3101 루프백 및 미전달, 모의 서버를 중지한 화면에서 한국어 안내 확인",
+      "at": "2026-12-10T04:12:27.183Z"
+    },
+    {
+      "seq": 160,
+      "stage": 10,
+      "ac": null,
+      "value": "PASS",
+      "note": "reviewer: no blocking findings; 비공개 경계, 고정된 가짜 응답, 실행 및 테스트 근거 문서가 일치",
+      "at": "2026-12-10T04:16:51.091Z"
+    }
+  ],
+  "evidence": [
+    {
+      "seq": 3,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "slice: the command left 2 file(s) or folder(s) in its temporary directory (v8-compile-cache-1000, yarn--1796873150377-0.5297539412906425): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:25:57.258Z"
+    },
+    {
+      "seq": 4,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:05.462Z"
+    },
+    {
+      "seq": 5,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just test-one app/src/app/__tests__/connection.test.tsx",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "namedTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "\n FAIL  src/app/__tests__/connection.test.tsx > shows the response from the stand-in on the confirmation screen\nError: Not implemented\n ❯ getConnection src/features/connection/api/get-connection.ts:13:9\n     11|\n     12| export const getConnection = async (): Promise<ConnectionResult> => {\n     13|   throw new Error('Not implemented');\n       |         ^\n     14| };\n     15|\n ❯ src/app/__tests__/connection.test.tsx:13:24\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× shows the response from the stand-in on the confirmation screen 3ms",
+        "Error: Not implemented",
+        "❯ getConnection src/features/connection/api/get-connection.ts:13:9",
+        "13|   throw new Error('Not implemented');",
+        "|         ^"
+      ],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:07.153Z"
+    },
+    {
+      "seq": 6,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:07.300Z"
+    },
+    {
+      "seq": 8,
+      "stage": 4,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:34.466Z"
+    },
+    {
+      "seq": 9,
+      "stage": 4,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just test-one app/src/app/__tests__/connection.test.tsx",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  03:27:35\n   Duration  1.20s (environment 55%, setup 23%, tests 12%, transform 6%, import 4%, worker 1%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:36.359Z"
+    },
+    {
+      "seq": 10,
+      "stage": 4,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "187145f7359be80e1c35dadfc8db3da58ca902ac",
+      "uncommitted": true,
+      "at": "2026-12-10T03:27:36.507Z"
+    },
+    {
+      "seq": 13,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:29:01.138Z"
+    },
+    {
+      "seq": 14,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 2,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "\u001b[7m6\u001b[0m afterEach(() => server.resetHandlers());\n\u001b[7m \u001b[0m \u001b[91m~~~~~~~~~\u001b[0m\n\n\u001b[96msrc/testing/setup-tests.ts\u001b[0m:\u001b[93m7\u001b[0m:\u001b[93m1\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2304: \u001b[0mCannot find name 'afterAll'.\n\n\u001b[7m7\u001b[0m afterAll(() => server.close());\n\u001b[7m \u001b[0m \u001b[91m~~~~~~~~\u001b[0m\n\n\nFound 7 errors in 2 files.\n\nErrors  Files\n     3  src/app/__tests__/connection.test.tsx\u001b[90m:9\u001b[0m\n     4  src/testing/setup-tests.ts\u001b[90m:5\u001b[0m\nerror: recipe `quick-check` failed with exit code 2",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:29:05.770Z"
+    },
+    {
+      "seq": 15,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:29:43.349Z"
+    },
+    {
+      "seq": 16,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "\u001b[7m6\u001b[0m afterEach(() => server.resetHandlers());\n\u001b[7m \u001b[0m \u001b[91m~~~~~~~~~\u001b[0m\n\n\u001b[96msrc/testing/setup-tests.ts\u001b[0m:\u001b[93m7\u001b[0m:\u001b[93m1\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2304: \u001b[0mCannot find name 'afterAll'.\n\n\u001b[7m7\u001b[0m afterAll(() => server.close());\n\u001b[7m \u001b[0m \u001b[91m~~~~~~~~\u001b[0m\n\n\nFound 7 errors in 2 files.\n\nErrors  Files\n     3  src/app/__tests__/connection.test.tsx\u001b[90m:9\u001b[0m\n     4  src/testing/setup-tests.ts\u001b[90m:5\u001b[0m\nerror: recipe `quick-check` failed with exit code 1",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:29:47.462Z"
+    },
+    {
+      "seq": 17,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:07.989Z"
+    },
+    {
+      "seq": 18,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:12.546Z"
+    },
+    {
+      "seq": 20,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:30.947Z"
+    },
+    {
+      "seq": 21,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just lint",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs\n\nslice: the command left 3 file(s) or folder(s) in its temporary directory (v8-compile-cache-1000, yarn--1796873431320-0.42053000201503177, yarn--1796873433412-0.6477175037345806): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:35.561Z"
+    },
+    {
+      "seq": 22,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:42.339Z"
+    },
+    {
+      "seq": 23,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just lint",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs\n\nslice: the command left 3 file(s) or folder(s) in its temporary directory (v8-compile-cache-1000, yarn--1796873442800-0.08679526559814188, yarn--1796873445057-0.8539863378780093): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:30:47.220Z"
+    },
+    {
+      "seq": 24,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:31:16.689Z"
+    },
+    {
+      "seq": 25,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:31:21.317Z"
+    },
+    {
+      "seq": 26,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "  ---\n  duration_ms: 1.008172\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 632.987167\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:31:23.825Z"
+    },
+    {
+      "seq": 27,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 0,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`shows the response from the stand-in on the confirmation screen` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 4 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "ba1fd36c6b005c418ce9c085342fcd81f65878bd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:31:27.994Z"
+    },
+    {
+      "seq": 29,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:33:12.028Z"
+    },
+    {
+      "seq": 30,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9384.423147\nerror: recipe `test-one` failed with exit code 1\n\nslice: the command left 1 file(s) or folder(s) in its temporary directory (tsx-1000): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [
+        "name: 'AssertionError'",
+        "expected: 200",
+        "actual: 500"
+      ],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": true,
+      "at": "2026-12-10T03:33:21.472Z"
+    },
+    {
+      "seq": 31,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:34:08.194Z"
+    },
+    {
+      "seq": 32,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "    TestContext.<anonymous> (file:///workspaces/capa-starter/scripts/screen-acceptance.test.mjs:123:14)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9348.425902\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "⨯ Error: Connection response was not successful",
+        "at getConnection (src/features/connection/api/get-connection.ts:21:11)",
+        "> 21 |     throw new Error('Connection response was not successful');",
+        "|           ^",
+        "name: 'AssertionError'",
+        "expected: 200",
+        "actual: 500"
+      ],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:34:17.609Z"
+    },
+    {
+      "seq": 33,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:34:32.225Z"
+    },
+    {
+      "seq": 34,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "    waitForHealthy (file:///workspaces/capa-starter/scripts/screen-acceptance.test.mjs:101:9)\n    async TestContext.<anonymous> (file:///workspaces/capa-starter/scripts/screen-acceptance.test.mjs:114:7)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 35134.504685\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "TypeError: (0 , msw_1.handleRequest) is not a function",
+        "at /workspaces/capa-starter/app/node_modules/@mswjs/http-middleware/lib/middleware.js:43:39"
+      ],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:35:07.426Z"
+    },
+    {
+      "seq": 35,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:36:18.523Z"
+    },
+    {
+      "seq": 36,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "    TestContext.<anonymous> (file:///workspaces/capa-starter/scripts/screen-acceptance.test.mjs:138:13)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 125.511398\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "name: 'TypeError'",
+        "stack: |-"
+      ],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:36:18.714Z"
+    },
+    {
+      "seq": 37,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:36:31.520Z"
+    },
+    {
+      "seq": 38,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 3353.410305\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8381.550619",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:36:39.969Z"
+    },
+    {
+      "seq": 39,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 1,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "82eced3e73a8005d5a74061e98284cadd1e2c3af",
+      "uncommitted": false,
+      "at": "2026-12-10T03:36:44.630Z"
+    },
+    {
+      "seq": 41,
+      "stage": 2,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:37:34.038Z"
+    },
+    {
+      "seq": 42,
+      "stage": 2,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just test-one app/src/app/__tests__/connection.test.tsx",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "namedTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "\n FAIL  src/app/__tests__/connection.test.tsx > reports unavailable and invalid responses without exposing the stand-in: hanging\nTestTimeoutError: Test timed out in 10000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n ❯ src/app/__tests__/connection.test.tsx:46:3\n     44|     handler: createHangingConnectionHandler(),\n     45|   },\n     46| ])(\n       |   ^\n     47|   'reports unavailable and invalid responses without exposing the stan…\n     48|   { timeout: 10_000 },\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× reports unavailable and invalid responses without exposing the stand-in: aborted 12ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: non-ok 6ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: invalid 6ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: hanging 10000ms",
+        "TypeError: fetch failed",
+        "❯ getConnection src/features/connection/api/get-connection.ts:14:20",
+        "Serialized Error: { url: '', redirected: false, status: 0, statusText: '', headers: { constructor: 'Function<Headers>', append: 'Function<append>', delete: 'Function<delete>', get: 'Function<get>', has: 'Function<has>', set: 'Function<set>', getSetCookie: [redacted]",
+        "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯",
+        "Error: Connection response was not successful",
+        "❯ getConnection src/features/connection/api/get-connection.ts:21:11"
+      ],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:37:45.981Z"
+    },
+    {
+      "seq": 43,
+      "stage": 2,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:37:50.480Z"
+    },
+    {
+      "seq": 45,
+      "stage": 4,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:38:02.621Z"
+    },
+    {
+      "seq": 46,
+      "stage": 4,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just test-one app/src/app/__tests__/connection.test.tsx",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  03:38:03\n   Duration  2.21s (tests 56%, environment 27%, setup 12%, transform 3%, import 2%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:38:05.483Z"
+    },
+    {
+      "seq": 47,
+      "stage": 4,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "b8affb79ceaac9020ee4c924393bde925fc56a97",
+      "uncommitted": true,
+      "at": "2026-12-10T03:38:10.329Z"
+    },
+    {
+      "seq": 50,
+      "stage": 6,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:28.657Z"
+    },
+    {
+      "seq": 51,
+      "stage": 6,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:32.856Z"
+    },
+    {
+      "seq": 53,
+      "stage": 7,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:35.085Z"
+    },
+    {
+      "seq": 54,
+      "stage": 7,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:39.538Z"
+    },
+    {
+      "seq": 55,
+      "stage": 7,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "  ---\n  duration_ms: 3102.626985\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8127.698713\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:50.550Z"
+    },
+    {
+      "seq": 56,
+      "stage": 7,
+      "ac": "AC-2",
+      "cycle": 2,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`reports unavailable and invalid responses without exposing the stand-in` in `app/src/app/__tests__/connection.test.tsx`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 5 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": false,
+      "at": "2026-12-10T03:39:54.977Z"
+    },
+    {
+      "seq": 58,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "\n- true\n+ false\n\n ❯ src/lib/__tests__/screen-access.test.ts:32:69\n     30|\n     31|   for (const request of allowedRequests) {\n     32|     expect(isScreenAccessAllowed(request.method, request.pathname)).to…\n       |                                                                     ^\n     33|   }\n     34|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× denies every request except reading the approved screen and safe framework assets 6ms",
+        "AssertionError: expected false to be true // Object.is equality"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:27.051Z"
+    },
+    {
+      "seq": 59,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)\n\n✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:34.345Z"
+    },
+    {
+      "seq": 60,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:40.458Z"
+    },
+    {
+      "seq": 61,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "\n- true\n+ false\n\n ❯ src/lib/__tests__/screen-access.test.ts:32:69\n     30|\n     31|   for (const request of allowedRequests) {\n     32|     expect(isScreenAccessAllowed(request.method, request.pathname)).to…\n       |                                                                     ^\n     33|   }\n     34|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× denies every request except reading the approved screen and safe framework assets 6ms",
+        "AssertionError: expected false to be true // Object.is equality"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:42.105Z"
+    },
+    {
+      "seq": 62,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/__tests__/proxy.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "namedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "\n- 403\n+ 200\n\n ❯ src/__tests__/proxy.test.ts:24:29\n     22|     const response = await proxy(request);\n     23|\n     24|     expect(response.status).toBe(403);\n       |                             ^\n     25|     expect(response.headers.get('cache-control')).toBe('no-store');\n     26|     expect(await response.text()).toBe('');\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× enforces default deny in proxy with 403 and no-store 11ms",
+        "AssertionError: expected 200 to be 403 // Object.is equality"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:43.790Z"
+    },
+    {
+      "seq": 63,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)\n\n✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:48.297Z"
+    },
+    {
+      "seq": 64,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/lib/__tests__/screen-access.test.ts > denies every request except reading the approved screen and safe framework assets\nError: Not implemented\n ❯ isScreenAccessAllowed src/lib/screen-access.ts:2:9\n      1| export const isScreenAccessAllowed = (_method: string, _pathname: stri…\n      2|   throw new Error('Not implemented');\n       |         ^\n      3| };\n      4|\n ❯ src/lib/__tests__/screen-access.test.ts:32:12\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× denies every request except reading the approved screen and safe framework assets 4ms",
+        "Error: Not implemented",
+        "❯ isScreenAccessAllowed src/lib/screen-access.ts:2:9",
+        "2|   throw new Error('Not implemented');",
+        "|         ^"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:58.701Z"
+    },
+    {
+      "seq": 65,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/__tests__/proxy.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "namedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "\n FAIL  src/__tests__/proxy.test.ts > enforces default deny in proxy with 403 and no-store\nError: Not implemented\n ❯ proxy src/proxy.ts:4:9\n      2|\n      3| export const proxy = (_request: NextRequest): NextResponse => {\n      4|   throw new Error('Not implemented');\n       |         ^\n      5| };\n      6|\n ❯ src/__tests__/proxy.test.ts:18:33\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× enforces default deny in proxy with 403 and no-store 7ms",
+        "Error: Not implemented",
+        "❯ proxy src/proxy.ts:4:9",
+        "4|   throw new Error('Not implemented');",
+        "|         ^"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:41:58.779Z"
+    },
+    {
+      "seq": 66,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)\n\n✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:06.112Z"
+    },
+    {
+      "seq": 67,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:10.308Z"
+    },
+    {
+      "seq": 68,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/lib/__tests__/screen-access.test.ts > denies every request except reading the approved screen and safe framework assets\nError: Not implemented\n ❯ isScreenAccessAllowed src/lib/screen-access.ts:2:9\n      1| export const isScreenAccessAllowed = (_method: string, _pathname: stri…\n      2|   throw new Error('Not implemented');\n       |         ^\n      3| };\n      4|\n ❯ src/lib/__tests__/screen-access.test.ts:32:12\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× denies every request except reading the approved screen and safe framework assets 3ms",
+        "Error: Not implemented",
+        "❯ isScreenAccessAllowed src/lib/screen-access.ts:2:9",
+        "2|   throw new Error('Not implemented');",
+        "|         ^"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:11.934Z"
+    },
+    {
+      "seq": 69,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/__tests__/proxy.test.ts",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "namedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "\n FAIL  src/__tests__/proxy.test.ts > enforces default deny in proxy with 403 and no-store\nError: Not implemented\n ❯ proxy src/proxy.ts:4:9\n      2|\n      3| export const proxy = (_request: NextRequest): NextResponse => {\n      4|   throw new Error('Not implemented');\n       |         ^\n      5| };\n      6|\n ❯ src/__tests__/proxy.test.ts:18:33\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\nerror: recipe `test-one` failed with exit code 1",
+      "highlights": [
+        "× enforces default deny in proxy with 403 and no-store 6ms",
+        "Error: Not implemented",
+        "❯ proxy src/proxy.ts:4:9",
+        "4|   throw new Error('Not implemented');",
+        "|         ^"
+      ],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:13.613Z"
+    },
+    {
+      "seq": 70,
+      "stage": 2,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "/workspaces/capa-starter/app/src/lib/screen-access.ts\n  1:39  warning  '_method' is defined but never used    @typescript-eslint/no-unused-vars\n  1:56  warning  '_pathname' is defined but never used  @typescript-eslint/no-unused-vars\n\n/workspaces/capa-starter/app/src/proxy.ts\n  3:23  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 3 problems (0 errors, 3 warnings)\n\n✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:18.137Z"
+    },
+    {
+      "seq": 72,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  03:42:52\n   Duration  1.19s (environment 62%, setup 29%, transform 7%, tests 1%, worker 1%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:53.806Z"
+    },
+    {
+      "seq": 73,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/__tests__/proxy.test.ts",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  03:42:52\n   Duration  1.21s (environment 60%, setup 27%, transform 9%, import 2%, tests 2%, worker 1%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:42:53.846Z"
+    },
+    {
+      "seq": 74,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:43:02.364Z"
+    },
+    {
+      "seq": 75,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:43:14.374Z"
+    },
+    {
+      "seq": 76,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/lib/__tests__/screen-access.test.ts",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  03:43:14\n   Duration  1.01s (environment 68%, setup 27%, transform 2%, tests 1%, worker 1%, import 1%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:43:16.062Z"
+    },
+    {
+      "seq": 77,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test-one app/src/__tests__/proxy.test.ts",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": false,
+      "targetedTests": [
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "RUN  v5.1.2 /workspaces/capa-starter/app\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  03:43:16\n   Duration  1.01s (environment 64%, setup 28%, import 3%, transform 3%, tests 2%, worker 1%)\n\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:43:17.728Z"
+    },
+    {
+      "seq": 78,
+      "stage": 4,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "2df151a20f9216e97d8897b7e5f474f989d1c273",
+      "uncommitted": true,
+      "at": "2026-12-10T03:43:22.345Z"
+    },
+    {
+      "seq": 81,
+      "stage": 6,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:44:37.962Z"
+    },
+    {
+      "seq": 82,
+      "stage": 6,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:44:42.973Z"
+    },
+    {
+      "seq": 84,
+      "stage": 7,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:44:45.562Z"
+    },
+    {
+      "seq": 85,
+      "stage": 7,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:44:50.154Z"
+    },
+    {
+      "seq": 86,
+      "stage": 7,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "  ---\n  duration_ms: 3571.212891\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8617.789004\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:45:02.256Z"
+    },
+    {
+      "seq": 87,
+      "stage": 7,
+      "ac": "AC-3",
+      "cycle": 3,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`denies every request except reading the approved screen and safe framework assets` in `app/src/lib/__tests__/screen-access.test.ts`",
+        "`enforces default deny in proxy with 403 and no-store` in `app/src/__tests__/proxy.test.ts`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "3e42406aef80589debc004a29c59cba24ca44c81",
+      "uncommitted": false,
+      "at": "2026-12-10T03:45:06.866Z"
+    },
+    {
+      "seq": 89,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:47:12.337Z"
+    },
+    {
+      "seq": 90,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:47:16.912Z"
+    },
+    {
+      "seq": 91,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 3564.080615\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8612.450937\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:47:28.890Z"
+    },
+    {
+      "seq": 92,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just mutation-changed",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "                                                   ^\n\nError: /workspaces/capa-starter/node_modules/.bin/stryker run reports/stryker.changed.json failed in app\n    at runOrFail (file:///workspaces/capa-starter/scripts/mutation.mjs:115:52)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:124:5\n    at Array.map (<anonymous>)\n    at runStryker (file:///workspaces/capa-starter/scripts/mutation.mjs:119:16)\n    at run (file:///workspaces/capa-starter/scripts/mutation.mjs:151:27)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:158:67\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.24.0\nerror: recipe `mutation-changed` failed on line 189 with exit code 1",
+      "highlights": [
+        "\u001b[33m03:47:30 (127824) WARN PluginLoader\u001b[39m Error during loading \"@stryker-mutator/vitest-runner\" plugin:",
+        "Cannot find package 'vite' imported from /workspaces/capa-starter/node_modules/vitest/dist/node.js",
+        "\u001b[91m03:47:30 (127824) ERROR Stryker\u001b[39m Unexpected error occurred while running Stryker Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from /workspaces/capa-starter/node_modules/@stryker-mutator/core/dist/src/sandbox/ts-config-preprocessor.js",
+        "at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)",
+        "triggerUncaughtException(err, true /* fromPromise */);",
+        "^",
+        "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from /workspaces/capa-starter/node_modules/@stryker-mutator/core/dist/src/sandbox/ts-config-preprocessor.js",
+        "if (system.exec(command, args, cwd) !== 0) throw new Error(`${command} ${args.join(' ')} failed in ${cwd}`)",
+        "Error: /workspaces/capa-starter/node_modules/.bin/stryker run reports/stryker.changed.json failed in app",
+        "at runOrFail (file:///workspaces/capa-starter/scripts/mutation.mjs:115:52)"
+      ],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:47:30.814Z"
+    },
+    {
+      "seq": 93,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:48:05.613Z"
+    },
+    {
+      "seq": 94,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:48:10.283Z"
+    },
+    {
+      "seq": 95,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 3410.513821\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8417.294393\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:48:22.122Z"
+    },
+    {
+      "seq": 96,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just mutation-changed",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "                                                   ^\n\nError: /workspaces/capa-starter/node_modules/.bin/stryker run reports/stryker.changed.json failed in app\n    at runOrFail (file:///workspaces/capa-starter/scripts/mutation.mjs:115:52)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:124:5\n    at Array.map (<anonymous>)\n    at runStryker (file:///workspaces/capa-starter/scripts/mutation.mjs:119:16)\n    at run (file:///workspaces/capa-starter/scripts/mutation.mjs:151:27)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:158:67\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.24.0\nerror: recipe `mutation-changed` failed on line 189 with exit code 1",
+      "highlights": [
+        "\u001b[33m03:48:23 (129440) WARN PluginLoader\u001b[39m Error during loading \"@stryker-mutator/vitest-runner\" plugin:",
+        "Cannot find package 'rolldown' imported from /workspaces/capa-starter/node_modules/vite/dist/node/module-runner.js",
+        "\u001b[91m03:48:24 (129440) ERROR Stryker\u001b[39m Unexpected error occurred while running Stryker StrykerError: Error: Could not inject [class ChildProcessTestRunnerWorker]. Cause: Cannot find TestRunner plugin \"vitest\". In fact, no TestRunner plugins were loaded. Did you forget to install it?",
+        "Error: Could not inject [class ChildProcessTestRunnerWorker]. Cause: Cannot find TestRunner plugin \"vitest\". In fact, no TestRunner plugins were loaded. Did you forget to install it?",
+        "at InjectionError.create (file:///workspaces/capa-starter/node_modules/typed-inject/dist/src/errors.js:53:20)",
+        "at ClassProvider.injectClass (file:///workspaces/capa-starter/node_modules/typed-inject/dist/src/InjectorImpl.js:45:34)",
+        "innerError: undefined",
+        "}",
+        "\u001b[33m03:48:24 (129440) WARN ChildProcessTestRunnerProxy\u001b[39m An unexpected error occurred during test runner disposal. This might be worth looking into. Stryker will ignore this error. StrykerError: Error: Could not inject [class ChildProcessTestRunnerWorker]. Cause: Cannot find TestRunner plugin \"vitest\". In fact, no TestRunner plugins were loaded. Did you forget to install it?",
+        "triggerUncaughtException(err, true /* fromPromise */);"
+      ],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:48:24.337Z"
+    },
+    {
+      "seq": 97,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:48:55.958Z"
+    },
+    {
+      "seq": 98,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:02.211Z"
+    },
+    {
+      "seq": 99,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": " ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19\n ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38\n ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17\n ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19\n ❯ reports/.stryker-tmp/sandbox-gcnyb9/src/app/__tests__/connection.test.tsx:60:14\n     58|     ).toBeInTheDocument();\n     59|     expect(\n     60|       screen.getByText(\n       |              ^\n     61|         '시험용 응답을 불러올 수 없습니다. 잠시 후 다시 열어 주세요.',\n     62|       ),\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯\n\nerror: recipe `test-app` failed with exit code 1",
+      "highlights": [
+        "× shows the response from the stand-in on the confirmation screen 242ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: aborted 34ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: non-ok 18ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: invalid 13ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: hanging 25ms",
+        "❯ reports/.stryker-tmp/sandbox-gcnyb9/src/app/__tests__/connection.test.tsx (5 tests | 5 failed) 399ms",
+        "× shows the response from the stand-in on the confirmation screen 217ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: aborted 41ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: non-ok 36ms",
+        "× reports unavailable and invalid responses without exposing the stand-in: invalid 28ms"
+      ],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:09.799Z"
+    },
+    {
+      "seq": 100,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:36.105Z"
+    },
+    {
+      "seq": 101,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:41.006Z"
+    },
+    {
+      "seq": 102,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 3430.076594\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8480.165149\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:52.915Z"
+    },
+    {
+      "seq": 103,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just mutation-changed",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "                                                   ^\n\nError: /workspaces/capa-starter/node_modules/.bin/stryker run reports/stryker.changed.json failed in app\n    at runOrFail (file:///workspaces/capa-starter/scripts/mutation.mjs:115:52)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:124:5\n    at Array.map (<anonymous>)\n    at runStryker (file:///workspaces/capa-starter/scripts/mutation.mjs:119:16)\n    at run (file:///workspaces/capa-starter/scripts/mutation.mjs:151:27)\n    at file:///workspaces/capa-starter/scripts/mutation.mjs:158:67\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.24.0\nerror: recipe `mutation-changed` failed on line 189 with exit code 1",
+      "highlights": [
+        "TypeError: Ajv is not a constructor",
+        "at file:///workspaces/capa-starter/node_modules/@stryker-mutator/core/dist/src/config/options-validator.js:15:13",
+        "if (system.exec(command, args, cwd) !== 0) throw new Error(`${command} ${args.join(' ')} failed in ${cwd}`)",
+        "^",
+        "Error: /workspaces/capa-starter/node_modules/.bin/stryker run reports/stryker.changed.json failed in app",
+        "at runOrFail (file:///workspaces/capa-starter/scripts/mutation.mjs:115:52)"
+      ],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:49:53.679Z"
+    },
+    {
+      "seq": 104,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:50:21.138Z"
+    },
+    {
+      "seq": 105,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:50:25.759Z"
+    },
+    {
+      "seq": 106,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 3510.081497\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8555.442361\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:50:37.737Z"
+    },
+    {
+      "seq": 107,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just mutation-changed",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  env.ts                 |   0.00 |    0.00 |        0 |         0 |          3 |       29 |        0 |\n features                | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n  connection             | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n   api                   | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n    get-connection.ts    | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n lib                     |  91.30 |   91.30 |       42 |         0 |          4 |        0 |        0 |\n  screen-access.ts       |  91.30 |   91.30 |       42 |         0 |          4 |        0 |        0 |\n proxy.ts                | 100.00 |  100.00 |        7 |         0 |          0 |        0 |        0 |\n-------------------------|--------|---------|----------|-----------|------------|----------|----------|\n\u001b[32m03:51:30 (134449) INFO JsonReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/mutation.json\n\u001b[32m03:51:30 (134449) INFO HtmlReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/index.html\n\u001b[32m03:51:30 (134449) INFO MutationTestExecutor\u001b[39m Done in 51 seconds.\n✗ app: 61% (65/106 mutants killed, threshold 70%)\nnode scripts/mutation.mjs --base 'origin/main'\nerror: recipe `mutation-changed` failed on line 189 with exit code 1",
+      "highlights": [
+        "✗ app: 61% (65/106 mutants killed, threshold 70%)",
+        "node scripts/mutation.mjs --base 'origin/main'"
+      ],
+      "compileFailure": false,
+      "head": "375710b8d719e4bf01d18274021d5e9e682a1a49",
+      "uncommitted": false,
+      "at": "2026-12-10T03:51:30.689Z"
+    },
+    {
+      "seq": 108,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:52:32.487Z"
+    },
+    {
+      "seq": 109,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:52:37.267Z"
+    },
+    {
+      "seq": 110,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 3551.679364\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 8581.041647\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:52:49.262Z"
+    },
+    {
+      "seq": 111,
+      "stage": 8,
+      "ac": null,
+      "cycle": 4,
+      "command": "just mutation-changed",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": " config                  | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |\n  env.ts                 | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |\n features                | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n  connection             | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n   api                   | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n    get-connection.ts    | 100.00 |  100.00 |       14 |         1 |          0 |        0 |        0 |\n lib                     | 100.00 |  100.00 |       35 |         0 |          0 |        0 |        0 |\n  screen-access.ts       | 100.00 |  100.00 |       35 |         0 |          0 |        0 |        0 |\n proxy.ts                | 100.00 |  100.00 |        7 |         0 |          0 |        0 |        0 |\n-------------------------|--------|---------|----------|-----------|------------|----------|----------|\n\u001b[32m03:53:52 (138501) INFO JsonReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/mutation.json\n\u001b[32m03:53:52 (138501) INFO HtmlReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/index.html\n\u001b[32m03:53:52 (138501) INFO MutationTestExecutor\u001b[39m Done in 1 minute and 2 seconds.\n✓ app: 100% (95/95 mutants killed, threshold 70%)\nnode scripts/mutation.mjs --base 'origin/main'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": false,
+      "at": "2026-12-10T03:53:52.967Z"
+    },
+    {
+      "seq": 114,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:59:26.136Z"
+    },
+    {
+      "seq": 115,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 1,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "  ---\n  duration_ms: 4312.651887\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9317.270875\n\nslice: the command left 1 file(s) or folder(s) in its temporary directory (tsx-1000): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:59:35.526Z"
+    },
+    {
+      "seq": 116,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:59:47.249Z"
+    },
+    {
+      "seq": 117,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4631.213613\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9640.387249",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T03:59:56.951Z"
+    },
+    {
+      "seq": 118,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 2,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "\u001b[96msrc/testing/setup-tests.ts\u001b[0m:\u001b[93m6\u001b[0m:\u001b[93m33\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2353: \u001b[0mObject literal may only specify known properties, and 'onUnhandledFrame' does not exist in type 'PartialObjectDeep<ListenOptions, { recurseIntoArrays: false; allowUndefinedInNonTupleArrays: false; }>'.\n\n\u001b[7m6\u001b[0m beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));\n\u001b[7m \u001b[0m \u001b[91m                                ~~~~~~~~~~~~~~~~\u001b[0m\n\n\nFound 1 error in src/testing/setup-tests.ts\u001b[90m:6\u001b[0m\n\nerror: recipe `quick-check` failed with exit code 2",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:00:02.077Z"
+    },
+    {
+      "seq": 119,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:00:12.665Z"
+    },
+    {
+      "seq": 120,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4230.352375\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9235.636958",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:00:21.962Z"
+    },
+    {
+      "seq": 121,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:00:26.818Z"
+    },
+    {
+      "seq": 122,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:00:52.242Z"
+    },
+    {
+      "seq": 123,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4261.963462\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9268.336446",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:01:01.572Z"
+    },
+    {
+      "seq": 124,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:01:06.755Z"
+    },
+    {
+      "seq": 127,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:01:53.779Z"
+    },
+    {
+      "seq": 128,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4409.927349\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9415.721421",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:02:03.258Z"
+    },
+    {
+      "seq": 129,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:02:08.322Z"
+    },
+    {
+      "seq": 132,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:05:27.300Z"
+    },
+    {
+      "seq": 133,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test-one scripts/screen-acceptance.test.mjs",
+      "exit": 0,
+      "targetsCycleTest": true,
+      "outputNamesCycleTest": true,
+      "targetedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "# Subtest: SKEL-01 renders the response through the running screen\nok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4204.175744\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9189.304075",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:05:36.550Z"
+    },
+    {
+      "seq": 134,
+      "stage": 2,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "cebcdbc185e02a1b5dccf6c5a7a910ecafeffdbd",
+      "uncommitted": true,
+      "at": "2026-12-10T04:05:41.338Z"
+    },
+    {
+      "seq": 137,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:22.355Z"
+    },
+    {
+      "seq": 138,
+      "stage": 6,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:27.517Z"
+    },
+    {
+      "seq": 140,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just format",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:29.926Z"
+    },
+    {
+      "seq": 141,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:34.683Z"
+    },
+    {
+      "seq": 142,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": true,
+      "targetedTests": [],
+      "namedTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "  ---\n  duration_ms: 4717.924222\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9734.939767\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:47.935Z"
+    },
+    {
+      "seq": 143,
+      "stage": 7,
+      "ac": "AC-1",
+      "cycle": 4,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [
+        "`SKEL-01 renders the response through the running screen` in `scripts/screen-acceptance.test.mjs`"
+      ],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:06:52.779Z"
+    },
+    {
+      "seq": 145,
+      "stage": 8,
+      "ac": null,
+      "cycle": 5,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:07:02.963Z"
+    },
+    {
+      "seq": 146,
+      "stage": 8,
+      "ac": null,
+      "cycle": 5,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:07:07.832Z"
+    },
+    {
+      "seq": 147,
+      "stage": 8,
+      "ac": null,
+      "cycle": 5,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 4447.983579\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9454.723991\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:07:21.081Z"
+    },
+    {
+      "seq": 148,
+      "stage": 8,
+      "ac": null,
+      "cycle": 5,
+      "command": "just mutation-changed",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": " config                  | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |\n  env.ts                 | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |\n features                |  93.33 |   93.33 |       13 |         1 |          1 |        0 |        0 |\n  connection             |  93.33 |   93.33 |       13 |         1 |          1 |        0 |        0 |\n   api                   |  93.33 |   93.33 |       13 |         1 |          1 |        0 |        0 |\n    get-connection.ts    |  93.33 |   93.33 |       13 |         1 |          1 |        0 |        0 |\n lib                     | 100.00 |  100.00 |       35 |         0 |          0 |        0 |        0 |\n  screen-access.ts       | 100.00 |  100.00 |       35 |         0 |          0 |        0 |        0 |\n proxy.ts                | 100.00 |  100.00 |        7 |         0 |          0 |        0 |        0 |\n-------------------------|--------|---------|----------|-----------|------------|----------|----------|\n\u001b[32m04:08:26 (164495) INFO JsonReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/mutation.json\n\u001b[32m04:08:26 (164495) INFO HtmlReporter\u001b[39m Your report can be found at: file:///workspaces/capa-starter/app/reports/mutation-changed/index.html\n\u001b[32m04:08:26 (164495) INFO MutationTestExecutor\u001b[39m Done in 1 minute and 4 seconds.\n✓ app: 98% (94/95 mutants killed, threshold 70%)\nnode scripts/mutation.mjs --base 'origin/main'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:08:26.572Z"
+    },
+    {
+      "seq": 150,
+      "stage": 9,
+      "ac": null,
+      "cycle": 5,
+      "command": "just up",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "\u001b[2K\u001b[1G\u001b[1myarn run v1.22.22\u001b[22m\n\u001b[2K\u001b[1G\u001b[2m$ sh -c 'tsx mock-server.ts >.mock-server.log 2>&1 & echo $! >.mock-server.pid'\u001b[22m\n\u001b[2K\u001b[1GDone in 0.04s.\n\nslice: the command left 2 file(s) or folder(s) in its temporary directory (v8-compile-cache-1000, yarn--1796875797320-0.5454525140911588): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "journeysPassed": [],
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:09:57.367Z"
+    },
+    {
+      "seq": 151,
+      "stage": 9,
+      "ac": null,
+      "cycle": 5,
+      "command": "just up",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "\u001b[2K\u001b[1G\u001b[1myarn run v1.22.22\u001b[22m\n\u001b[2K\u001b[1G\u001b[2m$ sh -c 'tsx mock-server.ts >.mock-server.log 2>&1 & echo $! >.mock-server.pid'\u001b[22m\n\u001b[2K\u001b[1GDone in 0.04s.\n\nslice: the command left 2 file(s) or folder(s) in its temporary directory (v8-compile-cache-1000, yarn--1796875832738-0.1146937909410013): a test removes what it creates (afterEach or finally), or a repeated run such as mutation fills the disk; fix that and run again; a tool's own cache that belongs there goes on `language.tmp_caches` (name patterns) in .harness/code-rules.json",
+      "highlights": [],
+      "compileFailure": false,
+      "journeysPassed": [],
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:10:32.783Z"
+    },
+    {
+      "seq": 152,
+      "stage": 9,
+      "ac": null,
+      "cycle": 5,
+      "command": "just up",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "\u001b[2K\u001b[1G\u001b[1myarn run v1.22.22\u001b[22m\n\u001b[2K\u001b[1G\u001b[2m$ sh -c 'tsx mock-server.ts >.mock-server.log 2>&1 & echo $! >.mock-server.pid'\u001b[22m\n\u001b[2K\u001b[1GDone in 0.04s.",
+      "highlights": [],
+      "compileFailure": false,
+      "journeysPassed": [],
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:11:24.703Z"
+    },
+    {
+      "seq": 153,
+      "stage": 9,
+      "ac": null,
+      "cycle": 5,
+      "command": "just accept",
+      "exit": 1,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "    listenInCluster (node:net:1998:12)\n    node:net:2207:7\n    process.processTicksAndRejections (node:internal/process/task_queues:89:21)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 102.898881\nnode .harness/bin/code-rules.mjs\nerror: recipe `accept` failed with exit code 1",
+      "highlights": [],
+      "compileFailure": false,
+      "journeysPassed": [
+        "SKEL-01"
+      ],
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:11:29.854Z"
+    },
+    {
+      "seq": 154,
+      "stage": 9,
+      "ac": null,
+      "cycle": 5,
+      "command": "just accept",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "ok 1 - SKEL-01 renders the response through the running screen\n  ---\n  duration_ms: 4517.146955\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9506.43409\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "journeysPassed": [
+        "SKEL-01"
+      ],
+      "head": "255e821cee03cc396923ffd901aeae3248ae2664",
+      "uncommitted": false,
+      "at": "2026-12-10T04:12:27.103Z"
+    },
+    {
+      "seq": 156,
+      "stage": 10,
+      "ac": null,
+      "cycle": 5,
+      "command": "just quick-check",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nquick-check passed",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "a6d5aa8f7743e4cb41e6337fc91f3e84217bc6f0",
+      "uncommitted": false,
+      "at": "2026-12-10T04:16:03.714Z"
+    },
+    {
+      "seq": 157,
+      "stage": 10,
+      "ac": null,
+      "cycle": 5,
+      "command": "just lint",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "✓ code rules: no comments in implementation, nothing kept unused, no branches in table tests; test pyramid (unit 7 ≥ integration 1 ≥ e2e 0), only the chosen capabilities\nnode .harness/bin/code-rules.mjs",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "a6d5aa8f7743e4cb41e6337fc91f3e84217bc6f0",
+      "uncommitted": false,
+      "at": "2026-12-10T04:16:08.852Z"
+    },
+    {
+      "seq": 158,
+      "stage": 10,
+      "ac": null,
+      "cycle": 5,
+      "command": "just test",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "  ---\n  duration_ms: 4519.788365\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 9546.352057\nThe plugin \"vite-tsconfig-paths\" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.\nnode --test 'scripts/*.test.mjs'",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "a6d5aa8f7743e4cb41e6337fc91f3e84217bc6f0",
+      "uncommitted": false,
+      "at": "2026-12-10T04:16:21.977Z"
+    },
+    {
+      "seq": 159,
+      "stage": 10,
+      "ac": null,
+      "cycle": 5,
+      "command": "just secrets",
+      "exit": 0,
+      "targetsCycleTest": false,
+      "outputNamesCycleTest": false,
+      "targetedTests": [],
+      "namedTests": [],
+      "writtenTests": [],
+      "tail": "docker run --rm -v \"/workspaces/capa-starter:/repo\" ghcr.io/gitleaks/gitleaks:v8.30.1 dir /repo --config /repo/.gitleaks.toml --redact\n\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n\u001b[90m4:16AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~2316800 bytes (2.32 MB) in 1.06s\u001b[0m\n\u001b[90m4:16AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m",
+      "highlights": [],
+      "compileFailure": false,
+      "head": "a6d5aa8f7743e4cb41e6337fc91f3e84217bc6f0",
+      "uncommitted": false,
+      "at": "2026-12-10T04:16:23.706Z"
+    }
+  ],
+  "digest": "228f2547f0cef3ee",
+  "handoffs": {
+    "cycle-T002": 1
+  }
+}

@@ -29,7 +29,7 @@
   - `just install`: 루트 `yarn install --frozen-lockfile --ignore-scripts`를 실행하고 `app/` 부재를 출력한다.
   - `just up` / `just down` / `just format`: `app/` 부재를 명확히 출력한다.
   - `just demo` / `just install-browsers`: 실행할 `app/` 또는 `app/playwright.config.ts`가 없음을 명확히 출력하고 실패로 종료한다.
-- **`002-private-screen` 대상이 추가된 상태**:
+- **앱 기반(`app/`)이 추가된 상태**:
   - 정확한 대상 파일: `app/package.json`, `app/yarn.lock`, `app/.env.example`, `app/mock-server.ts`, `app/vitest.config.ts`, `app/stryker.config.json`, `scripts/screen-acceptance.test.mjs`.
   - `app/`가 존재하고 `app/playwright.config.ts`가 아직 없으면 `just accept`는 `node --test scripts/screen-acceptance.test.mjs`를 실행하며, `scripts/screen-acceptance.test.mjs`가 없으면 건너뛰지 않고 구성 오류로 실패한다.
   - `app/`가 존재하는데 `app/package.json`이나 필수 스크립트(`lint`, `check-types`), `app/yarn.lock` 등이 누락·손상된 경우 해당 명령(`install`, `lint`, `format`, `test-app`, `test-one`, `accept`, `up`)은 오류를 출력하고 실패로 종료한다.

@@ -203,7 +203,7 @@ demo:
     (
       cd app
       STANDIN_API_URL=http://127.0.0.1:3101 NEXT_TELEMETRY_DISABLED=1 \
-        exec node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3000
+        exec node_modules/.bin/next dev --hostname 127.0.0.1 --port 3000
     ) >"$app_log_file" 2>&1 &
     echo $! >"$app_pid_file"
     curl --fail --silent --show-error --output /dev/null \

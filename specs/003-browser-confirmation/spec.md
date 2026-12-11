@@ -1,6 +1,6 @@
 # 기능 명세: 브라우저 자동 확인
 
-Prerequisites: 002-private-screen
+Prerequisites: 001-common-foundation
 Touches: .gitignore, .github/workflows/ci.yml, app/package.json, app/yarn.lock, app/playwright.config.ts, app/vitest.config.ts, app/e2e/tests/smoke.spec.ts, justfile, docs/FEATURE_MAP.md, docs/VERSIONS.md, docs/ARCHITECTURE.md
 Feature map: SKEL-01
 Human gates: .github/workflows/**, **/package.json, **/yarn.lock, **/playwright.config.ts

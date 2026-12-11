@@ -126,6 +126,10 @@ module.exports = {
           letterSpacing: '-0.011em',
         },
         'h1, h2, h3, h4': { '@apply tracking-tight': {} },
+        h1: { '@apply text-2xl font-semibold': {} },
+        h2: { '@apply text-lg font-semibold': {} },
+        h3: { '@apply text-base font-semibold': {} },
+        main: { '@apply mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8': {} },
       });
     }),
   ],
